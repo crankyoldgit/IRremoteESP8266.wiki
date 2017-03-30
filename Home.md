@@ -11,7 +11,7 @@ If ESP8266 interrupt pin is attached to a LED then make sure to add the followin
 > ![NodeMCU v1.0](https://images-na.ssl-images-amazon.com/images/I/61TVp9hncJL._SL1600_.jpg)
 
 ## IR Sending
-[Fritzing/Diagram] NodeMCU with IR LED and transistor.
+[Fritzing/Diagram] NodeMCU with a 940nm IR LED and NPN transistor (e.g a 2N3904).
 > ![IR Sending Circuit](http://fritzing.org/media/fritzing-repo/projects/e/esp8266-ir-transmitter/images/IR%20Transmitter_bb.png)
 
 # FAQ
