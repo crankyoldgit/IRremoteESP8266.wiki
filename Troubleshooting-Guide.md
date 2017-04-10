@@ -7,7 +7,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
    * Pin 0/D3: Can interfere with the boot/program mode & support circuits.
    * Pin 1/TX/TXD0: Any serial transmissions from the ESP8266 will interfere.
    * Pin 3/RX/RXD0: Any serial transmissions to the ESP8266 will interfere.
-   * Avoid I2C pins for IR sending if you are using I2C.
+   * Avoid I2C pins for IR sending or receiving if you are using I2C.
 1. Check what [version](https://github.com/markszabo/IRremoteESP8266/blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
 1. Check you are using the correct sized variables & values. Unlike your PC/Linux box, integers (int) on this platform are 16bit, longs are only 32bit. If you need more than 32 bits, you need 'long long's which are 64 bit. If you are using a constant in your code append a 'L' for longs or 'LL' for long longs.
 1. Check that you are using _unsigned_ values. Most codes used by the send routines are 'unsigned long's (uint32_t). Some arduino routines do not play nice with unsigned longs or unsigned long longs. e.g. toInt() only handles 'long's, not 'unsigned long' values. e.g. Use strtoul() instead. This is a common mistake even by advanced users. Same goes for constants; Use a suffix of 'UL' or 'ULL' for those values.
@@ -40,6 +40,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 ## Receiving an IR signal
 ### Basic
 1. Find out and check what make & model of IR receiver module you have. Unlike IR LEDs, they are typically frequency specific. 38kHz ones are the common ones. However, a lot of devices and protocols use different frequencies. e.g. 36kHz, 40Khz, etc. It is possible the problem you are experiencing is a frequency mismatch.
+1. Double check you have the pin outs of the module wired correctly. While most modules look the same, there are different variants. Some swap the position of the Vs and GND pins. e.g. TSOP44.. & TSOP48.. vs. TSOP22.. & TSOP24..
 1. Check you are supplying the correct voltage to the IR receiver module. Also check what voltage it is sending on it's output pin. Remember that ESP8266s only work at 3.3V levels. Anything more might fry your GPIO pin/ESP module.
 1. Are you sure the remote control unit is sending properly?
    * Replace/Check the batteries.
