@@ -78,7 +78,7 @@ Okay. You've tried all the basic stuff above, and it still doesn't work. Sounds 
 ## Things we are unlikely to help you with
 * Your homework. Your taxes. Your plan for world domination that don't involve IR commands.
 * Help you build parts of your complex project that's going to make you rich and/or Internet famous that have nothing to do with IR protocols. If they do, then we'll probably help.
-* _"Please write code for me to control my Air Conditioner. kthxbye."_. Air Con unit protocols & remotes are notoriously complex. It can take weeks to crack how the work in some cases. You're potentially asking for weeks of free labor. Add to that it often takes having access to the AirCon unit & remote control to be able to reverse engineer the protocol. Odds are not in your favour unless you write the code yourself, decode the protocol yourself, or can point us to a project where this has already been done.
+* _"Please write code for me to control my Air Conditioner. kthxbye."_. Air Con unit protocols & remotes are notoriously complex. It can take weeks to crack how they work in some cases. You're potentially asking for weeks of free labor. Add to that it often takes having access to the AirCon unit & remote control to be able to reverse engineer the protocol. Odds are not in your favour unless you write the code yourself, decode the protocol yourself, or can point us to a project where this has already been done.
 * Designing your circuits. Designing circuits is really out of scope for us, and is really up to you to solve.
 * Sending or receiving IR codes via I2C. Kind of out of scope for this library, but we won't say no to PRs that implement it.
 * Teaching you how to write Arduino C/C++ code.
