@@ -25,6 +25,7 @@ irsend.sendNEC(data, bits);
 ```
 #### After v2.0
 ```
+#include <IRremoteESP8266.h>
 #include <IRsend.h>
 
 // Simple upgrade
@@ -34,6 +35,7 @@ irsend.sendNEC(data, bits);
 ```
 or
 ```
+#include <IRremoteESP8266.h>
 #include <IRsend.h>
 
 // Better upgrade
