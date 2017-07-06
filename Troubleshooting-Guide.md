@@ -52,7 +52,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Check what the IR receiver is sending to the ESP with an oscilloscope.
 
 ### Problems decoding
-1. Air conditioner protocols tend to be quite large, regularly larger than the size specified in RAWBUF by default. Try upping it to 512 or larger.
+1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [RAWBUF](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L24) in [src/IRrecv.h](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h). Try upping it to 512 or larger.
 1. The library example code doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
 1. Trust the rawData more than anything else.
 1. When it detects it as _Unknown_, the NN-bit code value reported is useless for sending purposes. In fact, it's pretty poor as a unique value for decoding too. In short, don't rely on it for anything.
