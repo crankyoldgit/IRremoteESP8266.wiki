@@ -15,3 +15,9 @@ Chances are you are using an old version of the [Arduino core for ESP8266 WiFi c
 
 Try following [these instructions](https://github.com/esp8266/Arduino#installing-with-boards-manager) to install it correctly.
 Once installed correctly, you should go to **Arduino -> Tools -> Board -> Boards Manager... ->** _(Search for 'esp8266')_, _click on the esp8266 entry,_ **click [Update]**
+
+## Can I use this library with an _ESP-01_ module?
+Technically, yes you can, but we don't provide support for it. We don't recommend doing it if you're new to ESP8266 modules, or as your first IRremoteESP8266 project.
+There is a dire shortage of GPIO pins on the ESP-01 module. The ones that are exposed are commonly used for Serial Commons (RxD/TxD) or are used to control firmware updating, or boot mode. If you *have to* use one of these modules, we recommend not performing *ANY* serial I/O and use either of the RxD/TxD GPIOs. _Note: You will have to remove the module from the IR LED/Receiver circuit to program it._
+
+You will save yourself a lot of hassles by paying the extra couple of dollars and get a _NodeMCU_ or _Wemos D1 mini_ dev board instead.
