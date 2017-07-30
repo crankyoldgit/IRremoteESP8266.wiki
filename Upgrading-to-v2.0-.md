@@ -1,5 +1,5 @@
 # Overview
-v2.0 is a significant change in the IRremoteESP8266 library. Almost all the code in the library has been re-written. Due to that there are now some substantial differences to prior versions.
+v2.x is a significant change in the IRremoteESP8266 library from versions v1.x & earlier. Almost all the code in the library has been re-written. Due to that there are now some substantial differences to prior versions.
 
 ## Important Changes
 ### Header files
