@@ -27,3 +27,11 @@ Technically, yes you can, but we don't provide support for it. We don't recommen
 There is a dire shortage of GPIO pins on the ESP-01 module. The ones that are exposed are commonly used for Serial Commons (RxD/TxD) or are used to control firmware updating, or boot mode. If you *have to* use one of these modules, we recommend not performing *ANY* serial I/O and use either of the RxD/TxD GPIOs. _Note: You will have to remove the module from the IR LED/Receiver circuit to program it._
 
 You will save yourself a lot of hassles by paying the extra couple of dollars and get a _NodeMCU_ or _Wemos D1 mini_ dev board instead.
+
+### Sending an Sony IR Code doesn't work, my device doesn't respond.
+Sony devices need to see an IR code sent at least 3 times in order to act on it. More than 3 times simulates the button on the remote being held for longer.
+To simulate a button press the minimum required is:
+<pre>
+  sendSony(code, bitLength, 2);  // Code + 2 repeats.
+</pre>
+As of v2.0 of the library, <code>sendSony()</code> defaults to 2 repeats (sending a code 3 times).
