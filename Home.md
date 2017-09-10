@@ -13,11 +13,3 @@ If ESP8266 interrupt pin is attached to a LED then make sure to add the followin
 ## IR Sending
 [Fritzing/Diagram] NodeMCU with a 940nm IR LED and NPN transistor (e.g a 2N3904).
 > ![IR Sending Circuit](http://fritzing.org/media/fritzing-repo/projects/e/esp8266-ir-transmitter/images/IR%20Transmitter_bb.png)
-
-# FAQ
-### Sending Sony IR Codes
-Sony devices need to see an IR code sent at least 3 times in order to act on it. More than 3 times simulates the button on the remote being held for longer.
-To simulate a button press the minimum required is:
-<pre>
-  sendSony(code, bitLength, 2);  // Code + 2 repeats.
-</pre>
