@@ -22,6 +22,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Simplify your circuit. Complexity is our enemy when debugging. Please try to eliminate everything else that could possibly interfere. We strongly suggest you use this [basic circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-sending) when testing.
 1. Make sure the IR LED has direct line of sight to the device you're trying to send to. LEDs typically have cone of light coming out of top of them where the signal is strongest. So point the top of the LED directly at the receiver on the device.
 1. IR LEDs don't have infinite range. Try bringing the IR LED closer to the device you want to send to.
+1. Devices can be overpowered by a bright IR LED. There is a such a thing as too close. People have reported problems where IR signals that _should just work_ but don't only because they were too close to the receiver module. 
 1. Double check where you think the IR receiver is on the device you are trying to control.
 1. Try a different IR LED. Some times you get a dud. It's uncommon, but not unheard of. LEDs are fairly easy to burn out if you've over driven them with too much current or voltage for too long. The example circuit does overdrive the IR LED on purpose. It is typically _okay-ish_ to do this for very short periods of time in the realms of milli-seconds which is what happens in typical IR code operation. Doing so will reduce the expected lifetime of the LED by a small amount with the trade off of a much brighter (better) output. If you've put too much current or voltage for too long (seconds to minutes to hours depending) you've likely fried the LED.
 1. You are using an IR LED right? A 940nm IR LED is what we are expecting you to use and works in most cases. Cheap clear ones off ebay work fine.
@@ -45,6 +46,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Are you sure the remote control unit is sending properly?
    * Replace/Check the batteries.
    * Use a digital camera to check the IR LED in the remote is illuminating.
+1. Use an appropriate distance between the transmitter and the receiver. A receiver module can easily be overpowered and produce a corrupt signal if you have the IR source too close. A range of less than ~300mm is often enough to confuse the receiver. 
 1. Simplify the circuit. Complexity is our enemy when debugging. We suggest using this [circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-receiving) until you're sure you've got things working.
 
 ### Advanced
