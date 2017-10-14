@@ -34,9 +34,9 @@ You will save yourself a lot of hassles by paying the extra couple of dollars an
 ## _Sending an Sony IR Code doesn't work, my device doesn't respond._
 Sony devices need to see an IR code sent at least 3 times in order to act on it. More than 3 times simulates the button on the remote being held for longer.
 To simulate a button press the minimum required is:
-<pre>
-  sendSony(code, bitLength, 2);  // Code + 2 repeats.
-</pre>
+```cpp
+sendSony(code, bitLength, 2);  // Initial code + 2 repeats.
+```
 As of v2.0 of the library, <code>sendSony()</code> defaults to 2 repeats (sending a code 3 times).
 
 ## _The library/example code doesn't understand my Air Conditioner remote ..._
