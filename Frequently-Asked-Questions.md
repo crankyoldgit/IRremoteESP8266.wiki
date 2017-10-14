@@ -2,7 +2,10 @@
 
 Here is a list of questions that seem to get repeated often enough to make it onto this list. Your question may be already answered here.
 
-### The examples won't compile. It gives an error about the `max()` function.
+## _I want to change the example code to make it do something different, but I don't know how. Please help me._
+Please don't ask us how to program in Arduino/C/C++/HTML/etc. We don't have time for that. There are many (free) resources out there. If you want to program and can't - there are always plenty of tutorials, books, and forums for you to learn from available by just a quick Google search. 
+
+## _The examples won't compile. It gives an error about the `max()` function._
 If you get an error message similar to:
 ```
 ir_JVC.cpp: In member function 'void IRsend::sendJVC(uint64_t, uint16_t, uint16_t)':
@@ -18,20 +21,28 @@ Once installed correctly, you should go to **Arduino -> Tools -> Board -> Boards
 
 It is _highly_ unlikely there is a simple compilation error in the unaltered library & examples. Every change to the library & examples gets tested & checked on [Travis](https://travis-ci.org/markszabo/IRremoteESP8266). If you have a compilation error, it is *much* more likely something is wrong with your personal Arduino build environment.
 
-## I'm getting `error: 'IRsend' does not name a type` messages.
+## _I'm getting `error: 'IRsend' does not name a type` messages._
 Your code or the project you are using hasn't updated properly from V1.X to V2.X of the library.
 Please follow the [upgrade instructions](https://github.com/markszabo/IRremoteESP8266/wiki/Upgrading-to-v2.0). 
 
-## Can I use this library with an _ESP-01_ module?
+## _Can I use this library with an _ESP-01_ module?_
 Technically, yes you can, but we don't provide support for it. We don't recommend doing it if you're new to ESP8266 modules, or as your first IRremoteESP8266 project.
 There is a dire shortage of GPIO pins on the ESP-01 module. The ones that are exposed are commonly used for Serial Commons (RxD/TxD) or are used to control firmware updating, or boot mode. If you *have to* use one of these modules, we recommend not performing *ANY* serial I/O and use either of the RxD/TxD GPIOs. _Note: You will have to remove the module from the IR LED/Receiver circuit to program it._
 
 You will save yourself a lot of hassles by paying the extra couple of dollars and get a _NodeMCU_ or _Wemos D1 mini_ dev board instead.
 
-### Sending an Sony IR Code doesn't work, my device doesn't respond.
+## _Sending an Sony IR Code doesn't work, my device doesn't respond._
 Sony devices need to see an IR code sent at least 3 times in order to act on it. More than 3 times simulates the button on the remote being held for longer.
 To simulate a button press the minimum required is:
 <pre>
   sendSony(code, bitLength, 2);  // Code + 2 repeats.
 </pre>
 As of v2.0 of the library, <code>sendSony()</code> defaults to 2 repeats (sending a code 3 times).
+
+## _The library/example code doesn't understand my Air Conditioner remote ..._
+Air Conditioner IR signals are typically very complex and vary a lot even from the same manufacturer. The example code, and the library itself evolved from handling simple IR protocols. e.g. TV remotes.
+Compare support for _sending & decoding_ [Nikai TV](https://github.com/markszabo/IRremoteESP8266/blob/master/src/ir_Nikai.cpp) codes (approx 120 lines of code) with the _send-only_ [Kelvinator](https://github.com/markszabo/IRremoteESP8266/blob/master/src/ir_Kelvinator.cpp) [A/C](https://github.com/markszabo/IRremoteESP8266/blob/master/src/ir_Kelvinator.h) support (approx 480 lines of code). Adding Nikai TV support only took a few hours with no access to the device, and only a couple of message captures. Where as adding Kelvinator support took weeks of effort, access to the devices, and almost 100 different message captures. Simple IR device protocols use a 12-48 bit value mapping a single button press. A/C remotes however tend to send the _entire_ sate of the remote to the device with _each_ button press. e.g. Desired Temp., Operating Mode, Fan Speed, Fan Direction(s), Economy Mode(s), Sleep Modes, Time & Timer Modes, etc, _plus_ a checksum. In short, imagine it sending _every_ button on the remote for _each_ button press. This can produce a message of around 128 bits of data, which is often broken in half and sent as two messages back-to-back.
+If you want to use this library to control your air-conditioner unit, you have several options (in order of increasing difficulty):
+1. Use [IRrecvDumpV2](https://github.com/markszabo/IRremoteESP8266/blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino) example code to capture a raw dump of the data and try sending it back with the `sendRaw()` method. You may need to tweak the [TIMEOUT](https://github.com/markszabo/IRremoteESP8266/blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino#L29) value accordingly depending on your device, as a lot of A/C remote messages are split over multiple closely sent messages. Change the TIMEOUT value to a larger value may allow the program to capture those multiple messages as a single _raw_ message which you can replay. If you are really lucky, this can take you as little as a few minutes of effort. Expect a couple of hours though.
+1. Find another Arduino-based project that has already solved/decoded your particular device, and let us know. Most of the hard work is in understanding and decoding the signal, so it can be re-constructed. If there is a need, and available code, it doesn't take too much to convince us to add support for your device. e.g. [Mitsubishi A/C support](https://github.com/markszabo/IRremoteESP8266/issues/70). If you are lucky, this may take only a several hours, to a couple of days or so to add support.
+1. You capture about 30-50 codes (that you can successfully replay like in the first step) varying only one bit of information on the remote at a time; trying to isolate each function; store them in a spreadsheet, and spend some quality time trying to map what each bit of the message means. Once you get to that point, you can probably either copy & modify an existing A/C module to code it yourself, or present us with that information, and we can probably do the rest of it for you. Decoding the messages you should expect to take several hours to days depending on the complexity, it is the bulk of the work and often the hardest part. Wrapping that up in code can take a couple to several days of effort too.
