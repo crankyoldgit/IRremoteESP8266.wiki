@@ -2,7 +2,7 @@
 
 ## New version release checklist
 1. `git checkout master; git pull`  Make sure your _master_ branch is up-to-date
-1. `git branch -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
+1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
 1. Change the library version in the code:
     1. Update `_IRREMOTEESP8266_VERSION_` in `src/IRremoteESP8266.h` to the new version number.
     1. Update `version` in `library.json` & `version=` in `library.properties` accordingly.
