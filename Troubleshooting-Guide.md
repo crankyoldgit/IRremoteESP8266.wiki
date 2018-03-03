@@ -11,6 +11,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Check what [version](https://github.com/markszabo/IRremoteESP8266/blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
 1. Check you are using the correct sized variables & values. Unlike your PC/Linux box, integers (int) on this platform are 16bit, longs are only 32bit. If you need more than 32 bits, you need 'long long's which are 64 bit. If you are using a constant in your code append a 'L' for longs or 'LL' for long longs.
 1. Check that you are using _unsigned_ values. Most codes used by the send routines are 'unsigned long's (uint32_t). Some arduino routines do not play nice with unsigned longs or unsigned long longs. e.g. toInt() only handles 'long's, not 'unsigned long' values. e.g. Use strtoul() instead. This is a common mistake made even by advanced users. Same goes for constants; Use a suffix of 'UL' or 'ULL' for those values.
+1. Check you are using the correct Baud rate on your serial terminal/monitor. _i.e. Most of the examples use 115200/8-N-1. If you don't use the same Baud as the code is sending you may get no output or garbage output._
 
 ## Sending an IR signal
 ### Basic
