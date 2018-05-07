@@ -33,6 +33,8 @@ There is a dire shortage of GPIO pins on the ESP-01 module. The ones that are ex
 
 You will save yourself a lot of hassles by paying the extra couple of dollars and get a ''NodeMCU'' or ''Wemos D1 mini'' dev board instead.
 
+See also: https://github.com/markszabo/IRremoteESP8266/issues/7#issuecomment-360837185
+
 ==Sending an Sony IR Code doesn't work, my device doesn't respond.==
 Sony devices need to see an IR code sent at least 3 times in order to act on it. More than 3 times simulates the button on the remote being held for longer.
 To simulate a button press the minimum required is:
