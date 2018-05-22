@@ -1,5 +1,42 @@
 # Library Maintainers Guide & Notes.
 
+## Writing code
+### Code Lint and Style
+All of the code in this library (including examples and tools) tries to comply with various style guides. We also have a automated zero-tolerance for lint errors. All commits are subjected to automated style guide & lint checks as part of the Travis checks. You should run these checks prior to committing or sending a PR etc.
+
+#### General
+1. Spaces, not tabs. Indents with two spaces.
+1. Limit line lengths to 80 characters. URLs are exempt.
+1. For overall style consistency, if their is an available ''Google'' code style guide, follow that.
+1. Use meaningful identifiers. Single letter variables etc are really only acceptable for iterators on small loops.
+1. Write your code so that it can be unit tested.
+1. Write unit tests.
+1. These are a guide only, not rules. They can be broken when appropriate. The universe will not end. ;-)
+
+#### C++
+* Style guide: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
+* Linter: [cpplint](https://github.com/cpplint/cpplint)
+* Checks enforced for: [*.{h,c,cc,cpp,hpp,ino}](https://github.com/markszabo/IRremoteESP8266/blob/master/.travis.yml#L47)
+
+#### Python
+* Style guide: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
+* Linter: [ pylint](https://www.pylint.org/) with [pylintrc](https://github.com/markszabo/IRremoteESP8266/blob/master/pylintrc ) config.
+* Checks enforced for: [*.py](https://github.com/markszabo/IRremoteESP8266/blob/master/.travis.yml#L48)
+* Automatic code style formatting: [yapf](https://github.com/google/yapf) with a [ .style.yapf](https://github.com/markszabo/IRremoteESP8266/blob/master/.style.yapf) config. e.g. Google and two-space indents.
+
+### Testing
+1. Please write unit tests for your code. They are preferred, not a requirement. However it is good engineering practice to write them.
+1. Indicate in your commits/PR if you have/haven't actually tested the code, if there are no Unit Tests for it.
+1. Run the existing unit tests before you commit/create a PR. It will save you some embarrassment. ;-)
+
+### Code review
+1. It is "best practice" to have your code reviewed prior to submission. Do it, but it's not a hard requirement.
+1. If no changes have been requested by a reviewer after a week (including no response) you can submit the code.
+1. You only need a single review approval before merging.
+1. As a reviewer, try to offer constructive advice and if it is trivial, make the change required in the PR if you can.
+1. Be kind to first-time or novice contributors, but don't compromise the library to accommodate them obviously.
+1. Emergency non-reviewed PRs are fine. Use your common sense. i.e. A trivial change that fixes a bug. Typos etc. 
+
 ## New version release checklist
 1. `git checkout master; git pull`  Make sure your _master_ branch is up-to-date
 1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
