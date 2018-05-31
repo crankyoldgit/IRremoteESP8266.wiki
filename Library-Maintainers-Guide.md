@@ -17,6 +17,8 @@ All of the code in this library (including examples and tools) tries to comply w
 * Style guide: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * Linter: [cpplint](https://github.com/cpplint/cpplint)
 * Checks enforced for: [*.{h,c,cc,cpp,hpp,ino}](https://github.com/markszabo/IRremoteESP8266/blob/master/.travis.yml#L47)
+* All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
+e.g. `uint16_t` instead of `unsigned int` etc.
 
 #### Python
 * Style guide: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
