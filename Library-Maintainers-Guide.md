@@ -37,6 +37,28 @@ All of the code in this library (including examples and tools) tries to comply w
 * Be kind to first-time or novice contributors, but don't compromise the library to accommodate them obviously.
 * Emergency non-reviewed commits & PRs are fine. Use your common sense. i.e. A trivial change that fixes a bug. Typos etc. 
 
+## Unit Tests
+The [Unit Tests](https://en.wikipedia.org/wiki/Unit_testing) which are under the [test/](https://github.com/markszabo/IRremoteESP8266/tree/master/test) & [tools/](https://github.com/markszabo/IRremoteESP8266/tree/master/tools) directories are for a Unix machine, **not** the micro-controller (ESP8266). e.g. For [Travis](https://travis-ci.org/) & the developer's workstation.
+
+All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
+e.g. uint16_t etc.
+You _must_ disable any Arduino/ESP8266 specific code _(e.g. `Serial.print()` etc.)_ using something like:
+```
+#ifndef UNIT_TEST
+<Arduino specific code ...>
+#endif
+```
+
+The Unit Tests & Test Coverage are not perfect as we can not emulate hardware specific features and differences. e.g. Interrupts, GPIOs, CPU instruction timing etc, etc.
+
+The example code has no unit tests.
+
+To run the tests yourself, try the following:
+```
+$ cd test
+$ make run_tests
+```
+
 ## New version release checklist
 1. `git checkout master; git pull`  Make sure your _master_ branch is up-to-date
 1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
