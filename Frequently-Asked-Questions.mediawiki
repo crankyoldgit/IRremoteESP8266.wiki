@@ -4,6 +4,9 @@ Here is a list of questions that seem to get repeated often enough to make it on
 
 __TOC__
 
+== Help. All I'm getting on the Serial Monitor is stuff like ''⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮%⸮⸮⸮⸮⸮!⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮ʭ⸮ĭ⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮'' when I run the example code. ==
+You most likely have a baud rate mismatch. All of our example code uses a serial baud rate of 115200 8-N-1. Please set your terminal/serial monitor to that speed and you should be fine.
+
 == I want to change the example code to make it do something different, but I don't know how. Please help me. ==
 Please don't ask us how to program in Arduino/C/C++/HTML/etc. We don't have time for that. There are many (free) resources out there. If you want to program and can't - there are always plenty of tutorials, books, and forums for you to learn from available by just a quick Google search. 
 
