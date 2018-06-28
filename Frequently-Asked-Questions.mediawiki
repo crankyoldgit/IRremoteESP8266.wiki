@@ -86,3 +86,12 @@ In order to invoke this self-calibration, add a call to the <code>calibrate(freq
 The <code>calibrate()</code> call defaults to 38kHz as the frequency you are most likely to be using, but you can change that if needed. It will calculate a new period offset, which in theory should be good for ''all'' realistic transmission frequencies, regardless of what freq. the <code>calibrate()</code> function is called with.
 
 '''Note:''' As this is a software-only implementation of PWM, the precision is limited to '''integer''' micro-second precision. e.g. 26us, not 26.3157us ''(The period of a true 38000Hz frequency)'' You won't get an absolutely precise frequency output from this library. A period of 26us ''(38461.63Hz)'' is good enough for most devices.
+
+==Some of the examples don't produce output that I expect and I have use a baud rate of 74880. What's up?==
+It looks like you have a "bad" esp8266 board.
+e.g. Read all of this issue thread https://github.com/esp8266/Arduino/issues/4005
+
+The TL;DR: is if you have to use a baud rate of 74880 then it's a bad module. The clock/crystal on it is wrong and it won't work for wifi etc. All the timings are off.
+
+I don't want to recommend specific vendors etc, but I've had great luck with purchasing NodeMCU and Wemos D1 mini modules via Aliexpress or ebay.
+The official wemos store is https://www.aliexpress.com/store/1331105 (via http://www.wemos.cc/)
