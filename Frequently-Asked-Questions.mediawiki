@@ -79,6 +79,8 @@ The good news is, it mostly works. You can often get good readings on short mess
 
 38kHz is by far the most common modulation for most devices, and the most common hardware IR receiver frequency. Just don't assume that every remote transmits at 38kHz. The good news is, different freq. IR modules are cheaply available and the library can send at almost any frequency modulation.
 
+These ''too short'' pulses can sometimes appear when you hold the remote too close to the receiver. Try with a greater separation. e.g. >= 1 Meter.
+
 ==I'm noticing a slight transmission frequency modulation mismatch. What can I do to fix it?==
 As the Frequency Modulation (PWM signal) is done in software, there can be subtle influences in instruction timing that cause a slight different freq. result than the one requested. The code handles that with a pre-calculated offset (see <code>PERIOD_OFFSET</code> in [https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRsend.h#L25 IRsend.h] to adjust it's timings. As the ESP8266 chips can vary, the number of instructions used for sending depending on the library operation, and the clock frequency can be changed, there is a method to re-calibrate this value for your specific situation. It however comes at the cost of a one-off ~65ms long series of pulses to the IR LED. This probably isn't a problem in most circumstances, but it could be in some situations, thus it is not used by default. Use at your own discretion.
 
