@@ -36,7 +36,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. If you have access to an oscilloscope, consider using that to see how the IR LED is being driven.
 1. Some IR LEDs have an appreciable lag when firing up. Very rare, but not unheard of.
 1. Check the current and voltage values at the IR LED.
-1. Try sending the code using sendRaw() or sendGC().
+1. Try sending the code using `sendRaw()` or `sendGC()`.
 1. The ESP8266 is **not** a highly accurate timing device. We've tried to chose the correct timing values based on the best available data, and from user feedback, and our experience with the ESP8266 timing quirks. Not all devices are the same. You may need to tweak some of the protocol values yourself to get the best results for the device you are trying to communicate too.
 
 ## Receiving an IR signal
@@ -55,10 +55,10 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Check what the IR receiver is sending to the ESP with an oscilloscope.
 
 ### Problems decoding
-1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [RAWBUF](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L25) in [src/IRrecv.h](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h). Try upping it to 512 or larger.
+1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [kRawBuf](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L25) in [src/IRrecv.h](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h). Try upping it to 512 or larger. See also [bufsize](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L107) in the `IRrecv` class initialisation.
 1. The library example code doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
 1. Trust the rawData more than anything else.
-1. When it detects it as _Unknown_, the NN-bit code value reported is useless for sending purposes. In fact, it's pretty poor as a unique value for decoding too. In short, don't rely on it for anything.
+1. When it detects it as `UNKNOWN`, the NN-bit code value reported is useless for sending purposes. In fact, it's pretty poor as a unique value for decoding too. In short, don't rely on it for anything.
 1. We don't have decoders for some protocols. Some that we do have are not enabled by default. Check the code to see what's available and enabled by default.
 
 # Reporting an Issue.
