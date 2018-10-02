@@ -89,7 +89,7 @@ $ make run_tests
     1. Click _"Draft a new release"_.
     1. `Tag Version`: _vXX.YY.ZZ_
     1. `Target`: _Master_
-    1. `Release title`: _IRremoteESP8266_
+    1. `Release title`: _IRremoteESP8266_ _vXX.YY.ZZ_
     1. `Notes`: _Cut & paste from the `ReleaseNotes.md` update._
     1. Make sure the _pre-release_ checkbox is un-checked.
     1. Click the _Preview_ tab and check it looks okay.
