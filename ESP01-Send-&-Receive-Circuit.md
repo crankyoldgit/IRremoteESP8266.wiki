@@ -12,4 +12,6 @@ To avoid problems with GPIO-0/2 stability, use GPIO-3 (RX port) for IR output di
 
 VCC=3.3v
 
-![IR Sender & Receiver circuit for the ESP-01](https://user-images.githubusercontent.com/7046474/39966765-dd8b3458-56ce-11e8-8080-3da2e47bab41.png)
+![IR Sender & Receiver circuit for the ESP-01](https://user-images.githubusercontent.com/96162/56062383-93c69300-5d42-11e9-8f0a-f79c24bac245.png)
+
+_([Diagram by @glmnet](https://github.com/markszabo/IRremoteESP8266/issues/630#issuecomment-482700160))_
