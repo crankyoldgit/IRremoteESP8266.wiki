@@ -3,7 +3,8 @@ Here are a few links to projects based on or using the IRremoteESP8266 library. 
 ## DIY
 * [IRMQTTServer](https://github.com/markszabo/IRremoteESP8266/blob/master/examples/IRMQTTServer/IRMQTTServer.ino). Allows sending of _every_ IR protocol supported by this library via HTTP & MQTT for home automation etc.
 * A [3D printed case](https://www.thingiverse.com/thing:2756041) and step-by-step [instructions](https://imgur.com/a/ZkcW5) making an IR Blaster. Sends IR commands in multiple directions via the Internet & Home Automation. Based on the [Wemos D1 Mini](https://wiki.wemos.cc/products:d1:d1_mini) ESP8266 board. ([@leobel96](https://github.com/leobel96))
-* [EasyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) opensource ESP8266 firmware. [IR-Remote User project](https://www.letscontrolit.com/wiki/index.php/User:Shardan/IR-Remote) (Circuit/PCB/Instructions)
+* [EasyESP](https://www.letscontrolit.com/wiki/index.php/ESPEasy) opensource ESP8266 firmware.
+* [IR-Remote User project](https://www.letscontrolit.com/wiki/index.php/User:Shardan/IR-Remote) (Circuit/PCB/Instructions)
 * [ESP8266-HTTP-IR-Blaster](https://github.com/mdhiggins/ESP8266-HTTP-IR-Blaster)
 * [OpenMQTTGateway](https://github.com/1technophile/OpenMQTTGateway)
 * [Espurna](https://github.com/xoseperez/espurna)
