@@ -101,4 +101,4 @@ The official wemos store is https://www.aliexpress.com/store/1331105 (via http:/
 '''Alternatively''' you can try using another computer and/or the steps listed [https://github.com/markszabo/IRremoteESP8266/issues/477#issuecomment-401277313 here] which helped at least one user fix their problem.
 
 ==Does this library work on the ESP32?==
-No. Try https://github.com/z3t0/Arduino-IRremote instead.
+No, but it will soon. In the meantime, try https://github.com/z3t0/Arduino-IRremote instead.
