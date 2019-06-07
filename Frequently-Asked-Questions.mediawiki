@@ -111,4 +111,4 @@ i.e. If I taped someone Italian saying "Buon giorno", and played it back to you.
 The next level the library has, if the base protocol is supported is to effectively convert the sounds to text. i.e. '''.wav''' to '''.txt'''. Much smaller. Similarly, the library essentially converts the '''raw''' format into a short '''state[]'''/'''integer''' format. It can then also convert the text to speech, if we follow the same metaphor. However, it's now digital, so it will always produce the same output to the speaker.
 It doesn't understand the message, it just know how to covert sounds to letters, and vice versa.
 
-The final level, if supported, is to understand what the text means. eg. grammar, and how to construct a sentence, to be fluent. To know that "Buon giorno" means "Good Morning". That is, to covert the '''state[]'''/'''integer''' into various AirCon settings, and vice versa.
+The final level, if supported, is to understand what the text means. eg. grammar, and how to construct a sentence, to be fluent. To know that "Buon giorno" means "Good Morning". That is, to convert the '''state[]'''/'''integer''' into various AirCon settings, and vice versa.
