@@ -106,7 +106,7 @@ No, but it will soon. In the meantime, try https://github.com/z3t0/Arduino-IRrem
 ==Why is the raw data for a button or A/C state always different for each capture?==
 Raw messages are a representation of an analogue message.
 
-i.e. If I taped someone Italian saying "Buon giorno", and played it back to you. You'd think I spoke Italian. But the same person who I recorded could say it again, and it would be slightly different no matter how hard they tried. That's what <code>sendRaw()</code> does, it's like a '''.wav''' recording. It's a digital encoding of the analogue signal. I'd also be unable to say anything else in Italian.
+i.e. If I taped someone Italian saying "Buon giorno", and played it back to you. You might think I spoke Italian. But the same person who I recorded could say it again, and it would be slightly different no matter how hard they tried. That's what <code>sendRaw()</code> does, it's like a '''.wav''' recording. It's a digital encoding of the analogue signal. I'd also be unable to say anything else in Italian.
 
 The next level the library has, if the base protocol is supported is to effectively convert the sounds to text. i.e. '''.wav''' to '''.txt'''. Much smaller. Similarly, the library essentially converts the '''raw''' format into a short '''state[]'''/'''integer''' format. It can then also convert the text to speech, if we follow the same metaphor. However, it's now digital, so it will always produce the same output to the speaker.
 It doesn't understand the message, it just know how to covert sounds to letters, and vice versa.
