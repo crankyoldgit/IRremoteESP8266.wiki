@@ -87,4 +87,4 @@ Okay. You've tried all the basic stuff above, and it still doesn't work. Sounds 
 * Sending or receiving IR codes via I2C. Kind of out of scope for this library, but we won't say no to PRs that implement it.
 * Teaching you how to write Arduino C/C++ code.
 * Fixing code in some other maintained project that includes our library, unless you're one of the maintainers of that project. You should probably report an issue with them instead of us.
-* Getting this library to work on the ESP32 or some other platform. Honestly, we'd probably love to do that, but it's kind of out of scope for us at the moment. In the future, it's a definite maybe.
+* Getting this library to work on some other platform. Honestly, we'd probably love to do that, but it's kind of out of scope for us at the moment. In the future, it's a definite maybe.
