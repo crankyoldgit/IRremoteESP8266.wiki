@@ -19,6 +19,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. If you are just connecting the IR LED directly to the pin, the GPIO pin doesn't supply enough current. The IR LED will unlikely be bright enough for your device to see. You will typically need to drive the IR LED via a transistor that is controlled by a GPIO.
 1. Check you have the IR LED [polarity](https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity) correct. If you have the IR LED around the wrong way, it won't illuminate.
 1. Use a digital camera or modern smart phone to check if the IR LED is flashed.
+   * May not work if it is an iPhone camera.
    * You can temporarily replace the IR LED with a normal LED if you don't have a digital camera when debugging.
 1. Simplify your circuit. Complexity is our enemy when debugging. Please try to eliminate everything else that could possibly interfere. We strongly suggest you use this [basic circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-sending) when testing.
 1. Make sure the IR LED has direct line of sight to the device you're trying to send to. LEDs typically have cone of light coming out of top of them where the signal is strongest. So point the top of the LED directly at the receiver on the device.
