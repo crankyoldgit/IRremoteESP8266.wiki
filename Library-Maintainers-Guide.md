@@ -74,6 +74,7 @@ $ make run_tests
         - `git log` should show you the change history.
         - Update the date to today's date for the new release.
 1. Run `tools/mkkeywords > keywords.txt` from the top directory. (Requires a Linux machine etc)
+1. Run `tools/scrape_supported_devices.py` from the top directory. (Requires Python3)
 1. `git diff` and review the changes are what you expect.
 1. `git commit -a` and create an appropriate entry. e.g. "v2.3.2 release"
 1. `git push --set-upstream origin vXX.YY.ZZ`
