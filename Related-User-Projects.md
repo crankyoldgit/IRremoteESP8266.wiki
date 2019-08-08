@@ -8,6 +8,7 @@ Here are a few links to projects based on or using the IRremoteESP8266 library. 
 * [ESP8266-HTTP-IR-Blaster](https://github.com/mdhiggins/ESP8266-HTTP-IR-Blaster)
 * [OpenMQTTGateway](https://github.com/1technophile/OpenMQTTGateway)
 * [Espurna](https://github.com/xoseperez/espurna)
+* [esp8266-AC-control](https://github.com/mariusmotea/esp8266-AC-control) A pretty web interface for the IRremoteESP8266 library.
 
 ## Commericial/DIY
 * [Sonoff Tasmota](https://github.com/arendst/Sonoff-Tasmota) (opensource replacement firmware) with an IR Extension ([Hardware](https://github.com/altelch/SonoffIR) & [Commands](https://github.com/arendst/Sonoff-Tasmota/wiki/Commands#irremote)) based on the popular [Sonoff WIFI switch](https://www.itead.cc/sonoff-wifi-wireless-switch.html) device. ([@arendst](https://github.com/arendst))
