@@ -13,6 +13,8 @@ Here are a few links to projects based on or using the IRremoteESP8266 library. 
 * [Espurna](https://github.com/xoseperez/espurna)
 * [esp8266-AC-control](https://github.com/mariusmotea/esp8266-AC-control)
   * A pretty web interface for the IRremoteESP8266 library.
+* [ESP-ACController](https://github.com/dimityrivanov/ESP-ACController)
+  * A project that aims to control any air conditioner using Android/iOS application or voice assistant like Google Home / Alexa.
 
 ## Commericial/DIY
 * [Sonoff Tasmota](https://github.com/arendst/Sonoff-Tasmota)
