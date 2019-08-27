@@ -1,6 +1,8 @@
+# Work in Progress.
+Not ready for prime time use yet.
 Here is a rough outline of the steps required to add a new Air Conditioner protocol to the library.
 
-Preparation:
+# Preparation
 
 0. See if it is already supported first.
 Take a look at the [Supported Protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md) document. See if we've already documented support for your Air Conditioner/Heat Pump.
@@ -13,7 +15,7 @@ We will need that information later. Do some research to see if you can find any
 * Links to any other implementations and projects that support your air conditioner.
 * Photos of the remote control etc.
 
-Getting the basics:
+# Getting the basics
 
 2. Capture some "Raw" IR messages from the remote.
 Use the circuit and program (IRrecvDumpV2) described above to capture a few simple messages for the Air Conditioner.
@@ -38,5 +40,5 @@ That is, if the code is transmitted in Least Significant Bit First (LSB or LSBF)
 * Look to see how the numbers change with each temperature increment. If they are linear with the temperature (e.g. the increase by 1 for each degree etc) then we've probably got the bit ordering of the protocol correct. It's a 50/50 chance. If not, odds are we need to swap the bit ordering in the code.
 * Once we've confirmed we have the bit ordering correct only then can you proceed on to trying to work out what bits and bytes control which aspects of the AirCon. 
 
-
+# Adding detailed support
 
