@@ -28,7 +28,7 @@ See & read [the FAQ](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Freque
 
 Use the circuit and program (IRrecvDumpV2) described above to capture a few simple messages for the Air Conditioner.
   * Include the entire text of the output of the IRrecvDumpV2 program for the given messages. e.g. Including the timestamp, library version, and most importantly, the `uint16_t rawData[] = {...};` line. Add to that text (please, no screen shots) a description of every setting on the remote at the time.
-e.g. "Power button was pressed. Remote went from "off" to "on" and Cool mode, with Fan at auto, no fan swing, no filters were on, led display on the aircon was on, timers were all off/disabled, the clock on the remote was at "12:00", the temperature was 25C ..." etc etc" for EACH message.
+e.g. _"Power button was pressed. Remote went from 'off' to 'on' and Cool mode, with Fan at auto, no fan swing, no filters were on, led display on the aircon was on, timers were all off/disabled, the clock on the remote was at '12:00', the temperature was 25C ..."_ etc for EACH message.
 
 ## 3. (a) Bonus step.
 
@@ -43,7 +43,7 @@ NOTE: This is still a preliminary/experimental hex code. Don't rely on it just y
 
 ## 5. Raw Data should no longer be needed.
 
-Once we have a working `decode` routine. You should no longer need to record the full output of `IRrecvDumpV2`. You only need the `uint64_t data = ...;` or the `uint8_t state[] = {...};' lines to fully detail what the message is. i.e. The protocol number/type (e.g. `70` or `DAIKIN152`) and the data/state lines should be all anyone needs to reproduce the message. We no longer need to care about the micro-details of timings if it is successfully detected. If it is still coming up as `UNKNOWN` then, yes, collecting the raw data is necessary.
+Once we have a working `decode` routine. You should no longer need to record the full output of `IRrecvDumpV2`. You only need the `uint64_t data = ...;` or the `uint8_t state[] = {...};` lines to fully detail what the message is. i.e. The protocol number/type (e.g. `70` or `DAIKIN152`) and the data/state lines should be all anyone needs to reproduce the message. We no longer need to care about the micro-details of timings if it is successfully detected. If it is still coming up as `UNKNOWN` then, yes, collecting the raw data is necessary.
 
 ## 6. Determining the bit order of the protocol.
 
