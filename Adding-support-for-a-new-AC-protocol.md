@@ -57,4 +57,17 @@ That is, if the code is transmitted in Least Significant Bit First (LSB or LSBF)
 
 # Adding detailed support
 
-TODO
+This is where things get hard, and **you** have to a lot of analysis work. I'll break things up in to sections to attack but you don't have to do them in any particular order.
+
+The most important features you need to target are:
+* Power control (i.e. Turning the unit On and Off. See: Binary Settings.)
+* Mode control (i.e. Cool, Heat, Fan Only, Auto, Dry etc. See: Value ranges)
+* Temperature control (Which you should probably have worked out by now. See earlier. See: Value ranges)
+* Fan Speed control (How fast the fan is to run. See: Value ranges)
+& potentially, the hardest to decode:
+* The message checksum(s) (Often Air Conditioner remotes are long and to make sure the message hasn't been corrupted they have some verification code built into the message. **If** a/c messages have a checksum(s), then working out how to calculate it will be required to be able to dynamically create a new valid A/C message. Thus, it's a requirement if you want the library to be able to create and send a new A/C message. It isn't required to _just_ decode a message.
+
+
+##  Binary Settings
+These are A/C settings that are typically controlled by a single "bit" in the hex code. e.g. An option that can only be "on" or "off". For instance, "Health", "Ion Filter", or "Turbo" settings are often a Binary Settings controlled by a single bit in the message. "Power" is often a binary setting too, but some A/Cs have special messages that either toggle the A/C unit from off to on and on to off with the exact same bit in a message, or even have an entirely different and unique message for controlling this.
+The best way to detect these is to try to have the remote produce a code that has the least number of bits set to `1` (on). e.g. a `0` bit is typically off, or the default for a setting. The more `0`s in a code the better for making these settings stand out easier.
