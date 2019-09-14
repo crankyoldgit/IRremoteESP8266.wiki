@@ -46,7 +46,7 @@ Use the circuit and program (IRrecvDumpV2) described above to capture a few simp
 
 Run the `uint16_t rawData[] = {...};` output through the [auto_analyse_raw_data.py](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/tools/auto_analyse_raw_data.py) program to examine and provide that output. It's a basic tool to do some rough analysis of the protocol and make some guesses to it's structure and parameters.
 
-If you use the `-g -n TestExample` arguments to the program, it will give you some example code that can reproduce the IR message.
+If you use the `-g -n TestExample` arguments to the program, it will give you some example code that can reproduce & decode the IR message.
 
 ## Log an issue (or fork your own repo/branch and send a PR) to add experimental support for the protocol.
 
@@ -88,6 +88,24 @@ becomes
 
 Keep the protocol name here UPPERCASE.
 
+## Edit [IRutils.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRutils.cpp)
+
+### Update the `strToDecodeType()` function.
+
+In the appropriate alphabetical place add:
+```
+  else if (!strcasecmp(str, "TESTEXAMPLE"))
+    return decode_type_t::TESTEXAMPLE;
+```
+
+### Update the `typeToString()` function.
+In the appropriate alphabetical place add:
+```
+    case TESTEXAMPLE:
+      result = F("TESTEXAMPLE");
+      break;
+```
+
 ### Enabling the `sendTestExample()` code.
 Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h) in the appropriate place.
 
@@ -122,23 +140,6 @@ The following:
 
 Please put it in alphabetical order to keep things nice. :)
 
-## Edit [IRutils.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRutils.cpp)
-
-### Update the `strToDecodeType()` function.
-
-In the appropriate alphabetical place add:
-```
-  else if (!strcasecmp(str, "TESTEXAMPLE"))
-    return decode_type_t::TESTEXAMPLE;
-```
-
-### Update the `typeToString()` function.
-In the appropriate alphabetical place add:
-```
-    case TESTEXAMPLE:
-      result = F("TESTEXAMPLE");
-      break;
-```
 ### Edit [test/Makefile](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/Makefile)
 
 #### Update `PROTOCOLS`
@@ -192,7 +193,8 @@ See the [guide entry](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Libra
 
 # Modifying the library to add the ability to decode the messages
 
-**All** the steps up to and including [Create a new decode number for the protocol](#create-a-new-decode-number-for-the-protocol) **need** to have been completed before you can perform these steps.
+https://github.com/crankyoldgit/IRremoteESP8266/wiki/Adding-support-for-a-new-IR-protocol#edit-irutilscpp
+**All** the steps up to and including [Edit IRutils.cpp](#edit-irutilscpp) **need** to have been completed before you can perform these steps.
 
 ## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
 ### Enabling the `sendTestExample()` code.
@@ -209,5 +211,20 @@ Add the following in the appropriate/obvious place in the `private:` section of 
 #endif  // DECODE_TESTEXAMPLE
 ```
 
+## Edit [src/IRrecv.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.cpp)
 
+### Add the new decoder to the main `IRrecv::decode` routine.
+You need to add your new `decodeTestExample()` function to the main `IRrecv::decode()` function.
+Search for this line:
+```
+// Typically new protocols are added above this line.
+```
+and add in your decoder so it looks like:
+```
+#if DECODE_TESTEXAMPLE
+  DPRINTLN("Attempting TestExample decode");
+  if (decodeTestExample(results)) return true;
+#endif  // DECODE_TESTEXAMPLE
+  // Typically new protocols are added above this line.
+```
 ToDo: Add the rest of receive/decode etc.
