@@ -44,9 +44,8 @@ Use the circuit and program (IRrecvDumpV2) described above to capture a few simp
 
 ## Use the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program.
 
-Run the `uint16_t rawData[] = {...};` output through the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program to examine and provide that output. It's a basic tool to do some rough analysis of the protocol and make some guesses to it's structure and parameters.
-
-If you use the `-g -n TestExample` arguments to the program, it will give you some example code that can reproduce & decode the IR message.
+Run the `uint16_t rawData[] = {...};` output through the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program to examine and provide that output. It's a basic tool to do some rough analysis of the protocol and make some guesses to it's structure & parameters.
+If you use the `-g -n TestExample` arguments to the program, it will give you some example code that can reproduce & decode the IR message. Please note that the code it generates may or may not work, or even compile. It's a starting point only. No promises are given!
 
 ## Log an issue (or fork your own repo/branch and send a PR) to add experimental support for the protocol.
 
@@ -143,7 +142,7 @@ Please put it in alphabetical order to keep things nice. :)
 ### Edit [test/Makefile](../blob/master/test/Makefile)
 
 #### Update `PROTOCOLS`
-Append `ir_TestExample.o` to the end of the `PROTOCOLS =` line(s).
+Append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
 e.g.
 ```
     ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o
@@ -152,7 +151,7 @@ becomes
 ```
     ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o ir_TestExample.o
 ```
-#### ir_TestExample.o
+#### Add an entry for `ir_TestExample.o`
 Append to the end of the file:
 ```
 ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
@@ -163,7 +162,7 @@ ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
 ***
 ## Optional **_advanced_** stuff
 ### Update [tools/Makefile](../blob/master/tools/Makefile)
-The exact same steps again as per [test/Makefile](../blob/master/test/Makefile)
+The exact same steps again as per [edit test/Makefile](#edit-testmakefile)
 ### Unit tests
 #### Create `test/ir_TestExample_test.cpp`
 Copy [test/ir_Inax_test.cpp](../blob/master/test/ir_Inax_test.cpp) to `test/ir_TestExample_test.cpp` and modify as needed to suit your new protocol. Remove any decoding sections if you haven't implemented that yet.
@@ -196,7 +195,7 @@ See the [guide entry](Library-Maintainers-Guide#unit-tests) for that.
 **All** the steps up to and including [Edit IRutils.cpp](#edit-irutilscpp) **need** to have been completed before you can perform these steps.
 
 ## Edit [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h)
-### Enabling the `sendTestExample()` code.
+### Enabling the `decodeTestExample()` code.
 Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place. i.e. Adjacent to `SEND_TESTEXAMPLE`.
 
 ## Edit [src/IRrecv.h](../blob/master/src/IRrecv.h)
@@ -212,7 +211,7 @@ Add the following in the appropriate/obvious place in the `private:` section of 
 
 ## Edit [src/IRrecv.cpp](../blob/master/src/IRrecv.cpp)
 
-### Add the new decoder to the main `IRrecv::decode` routine.
+### Updating `IRrecv::decode`.
 You need to add your new `decodeTestExample()` function to the main `IRrecv::decode()` function.
 Search for this line:
 ```
@@ -226,4 +225,30 @@ and add in your decoder so it looks like:
 #endif  // DECODE_TESTEXAMPLE
   // Typically new protocols are added above this line.
 ```
-ToDo: Add the rest of receive/decode etc.
+
+## Edit [test/Makefile](../blob/master/test/Makefile)
+If you haven't already do this, the exact same steps again as per [edit test/Makefile](#edit-testmakefile)
+
+## Edit [tools/Makefile](../blob/master/tools/Makefile)
+Unlike with sending, this step is **mandatory** when adding receiving as it will break the automated tests.
+
+### Update `PROTOCOLS`
+If you didn't add it earlier, append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
+e.g.
+```
+    ir_Trotec.o ir_Neoclima.o ir_Amcor.o
+```
+becomes
+```
+    ir_Trotec.o ir_Neoclima.o ir_Amcor.o ir_TestExample.o
+```
+### Add an entry for `ir_TestExample.o`
+If you didn't add it earlier, append to the end of the file:
+```
+ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
+```
+
+***
+## _**Congratulations!**_ If everything went well you should now be able to compile and decode using the `IRrecv::decode()` function.
+***
