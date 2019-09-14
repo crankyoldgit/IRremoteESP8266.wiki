@@ -193,7 +193,6 @@ See the [guide entry](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Libra
 
 # Modifying the library to add the ability to decode the messages
 
-https://github.com/crankyoldgit/IRremoteESP8266/wiki/Adding-support-for-a-new-IR-protocol#edit-irutilscpp
 **All** the steps up to and including [Edit IRutils.cpp](#edit-irutilscpp) **need** to have been completed before you can perform these steps.
 
 ## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
