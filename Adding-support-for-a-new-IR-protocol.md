@@ -7,21 +7,21 @@ This guide makes the assumption that the protocol is NOT larger than 64 bits.
 
 ## See if it is already supported first.
 
-Take a look at the [Supported Protocols](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md) document. See if we've already documented support for your Air Conditioner/Heat Pump.
-Obtain a IR Demodulator Hardware component, and build [this circuit](https://github.com/crankyoldgit/IRremoteESP8266/wiki#ir-receiving), and then compile and run the [IRrecvDumpV2](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino) example code on your ESP device. Monitor the serial output from the ESP module. The output should tell you what it knows about your protocol if it is supported, or list it as `UNKNOWN` if it doesn't know what it is.
+Take a look at the [Supported Protocols](../blob/master/SupportedProtocols.md) document. See if we've already documented support for your Air Conditioner/Heat Pump.
+Obtain a IR Demodulator Hardware component, and build [this circuit](../../wiki#ir-receiving), and then compile and run the [IRrecvDumpV2](../blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino) example code on your ESP device. Monitor the serial output from the ESP module. The output should tell you what it knows about your protocol if it is supported, or list it as `UNKNOWN` if it doesn't know what it is.
 
 
 ## Read the FAQ and  first
 
-See & read [the FAQ](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Frequently-Asked-Questions).
+See & read [the FAQ](Frequently-Asked-Questions).
 
-Read the [Writing Code Guide](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Library-Maintainers-Guide#writing-code).
+Read the [Writing Code Guide](Library-Maintainers-Guide#writing-code).
 
 There are a number of automated checks that will not forgive incorrect or messy code. It may seem harsh, but it's there to help keep the library code readable. Code that doesn't pass won't be merged. Don't worry too much as help is given to first timers. :)
 
 ## Is it an air conditioner/heat pump remote?
 
-If it is, or the protocol is larger than 64 bits you probably want to follow [these steps](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Adding-support-for-a-new-AC-protocol) instead.
+If it is, or the protocol is larger than 64 bits you probably want to follow [these steps](Adding-support-for-a-new-AC-protocol) instead.
 
 ## Obtain the make & model number of the controlled device **AND** the IR remote.
 
@@ -42,9 +42,9 @@ For the purposes of this document, I'm going to assume the Device/Protocol is ca
 Use the circuit and program (IRrecvDumpV2) described above to capture a few simple messages from the remote.
   * Include the entire text of the output of the IRrecvDumpV2 program for the given messages. e.g. Including the timestamp, library version, and most importantly, the `uint16_t rawData[] = {...};` line.
 
-## Use the [auto_analyse_raw_data.py](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/tools/auto_analyse_raw_data.py) program.
+## Use the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program.
 
-Run the `uint16_t rawData[] = {...};` output through the [auto_analyse_raw_data.py](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/tools/auto_analyse_raw_data.py) program to examine and provide that output. It's a basic tool to do some rough analysis of the protocol and make some guesses to it's structure and parameters.
+Run the `uint16_t rawData[] = {...};` output through the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program to examine and provide that output. It's a basic tool to do some rough analysis of the protocol and make some guesses to it's structure and parameters.
 
 If you use the `-g -n TestExample` arguments to the program, it will give you some example code that can reproduce & decode the IR message.
 
@@ -52,18 +52,18 @@ If you use the `-g -n TestExample` arguments to the program, it will give you so
 
 Report all the information you've collected in a new issue.
 If you've got all that information, it can be likely fairly easily added to the library.
-That means, you can capture IR messages and they can be converted to a long, single hexidecimal code for your protocol via the [auto_analyse_raw_data.py](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/tools/auto_analyse_raw_data.py) program, and you should be able to recreate the same signal using that hex code using the newly added `sendTestExample()` routine once the following is finished.
+That means, you can capture IR messages and they can be converted to a long, single hexidecimal code for your protocol via the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program, and you should be able to recreate the same signal using that hex code using the newly added `sendTestExample()` routine once the following is finished.
 
 ***
 
 # Modifying the library to add the ability to send messages
 ## Is it a new vendor?
 
-If there is already a file for the device under [src/ir_*.cpp](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/src), you should add to that. If not, then copy a simple protocol (such as [ir_Inax.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Inax.cpp) to `src/ir_YourProtocol.cpp` and use the generated code in place of the existing `void IRsend::sendInax()` routine. Do a search & replace and other obvious edits you may need to make it suit what you are adding.
+If there is already a file for the device under [src/ir_*.cpp](../tree/master/src), you should add to that. If not, then copy a simple protocol (such as [ir_Inax.cpp](../blob/master/src/ir_Inax.cpp) to `src/ir_YourProtocol.cpp` and use the generated code in place of the existing `void IRsend::sendInax()` routine. Do a search & replace and other obvious edits you may need to make it suit what you are adding.
 
-## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+## Edit [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h)
 ### Telling the library how many bits the protocol has.
-Add `const uint16_t kTestExampleBits = NN;` where NN is the line the auto analyse tool told you it probably was to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+Add `const uint16_t kTestExampleBits = NN;` where NN is the line the auto analyse tool told you it probably was to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h)
 
 ### Create a new **decode** number for the protocol.
 
@@ -88,7 +88,7 @@ becomes
 
 Keep the protocol name here UPPERCASE.
 
-## Edit [IRutils.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRutils.cpp)
+## Edit [IRutils.cpp](../blob/master/src/IRutils.cpp)
 
 ### Update the `strToDecodeType()` function.
 
@@ -107,9 +107,9 @@ In the appropriate alphabetical place add:
 ```
 
 ### Enabling the `sendTestExample()` code.
-Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h) in the appropriate place.
+Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place.
 
-## Edit [src/IRsend.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRsend.h)
+## Edit [src/IRsend.h](../blob/master/src/IRsend.h)
 
 ### Adding a proto for the send function.
 Add the following in the appropriate/obvious place:
@@ -120,7 +120,7 @@ Add the following in the appropriate/obvious place:
 #endif  // SEND_TESTEXAMPLE
 ```
 
-## Edit [src/IRsend.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRsend.cpp)
+## Edit [src/IRsend.cpp](../blob/master/src/IRsend.cpp)
 
 ### Update the `IRsend::defaultBits()` function
  Add the number of bits to the `uint16_t IRsend::defaultBits(const decode_type_t protocol)` function in the obvious place.
@@ -140,7 +140,7 @@ The following:
 
 Please put it in alphabetical order to keep things nice. :)
 
-### Edit [test/Makefile](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/Makefile)
+### Edit [test/Makefile](../blob/master/test/Makefile)
 
 #### Update `PROTOCOLS`
 Append `ir_TestExample.o` to the end of the `PROTOCOLS =` line(s).
@@ -162,13 +162,13 @@ ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
 ## _**Congratulations!**_ If everything went well you should now be able to compile and send using the `IRsend::sendTestExample()` procedure.
 ***
 ## Optional **_advanced_** stuff
-### Update [tools/Makefile](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/tools/Makefile)
-The exact same steps again as per [test/Makefile](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/Makefile)
+### Update [tools/Makefile](../blob/master/tools/Makefile)
+The exact same steps again as per [test/Makefile](../blob/master/test/Makefile)
 ### Unit tests
 #### Create `test/ir_TestExample_test.cpp`
-Copy [test/ir_Inax_test.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/ir_Inax_test.cpp) to `test/ir_TestExample_test.cpp` and modify as needed to suit your new protocol. Remove any decoding sections if you haven't implemented that yet.
+Copy [test/ir_Inax_test.cpp](../blob/master/test/ir_Inax_test.cpp) to `test/ir_TestExample_test.cpp` and modify as needed to suit your new protocol. Remove any decoding sections if you haven't implemented that yet.
 
-#### Add it to [test/Makefile](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/test/Makefile)
+#### Add it to [test/Makefile](../blob/master/test/Makefile)
 Append to the end of the file:
 ```
 ir_TestExample_test.o : ir_TestExample_test.cpp $(COMMON_TEST_DEPS) $(GTEST_HEADERS)
@@ -189,17 +189,17 @@ becomes
 	ir_Inax_test ir_Neoclima_test ir_Amcor_test ir_TestExample_test
 ```
 ### Run the tests.
-See the [guide entry](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Library-Maintainers-Guide#unit-tests) for that.
+See the [guide entry](Library-Maintainers-Guide#unit-tests) for that.
 
 # Modifying the library to add the ability to decode the messages
 
 **All** the steps up to and including [Edit IRutils.cpp](#edit-irutilscpp) **need** to have been completed before you can perform these steps.
 
-## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+## Edit [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h)
 ### Enabling the `sendTestExample()` code.
-Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h) in the appropriate place. i.e. Adjacent to `SEND_TESTEXAMPLE`.
+Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place. i.e. Adjacent to `SEND_TESTEXAMPLE`.
 
-## Edit [src/IRrecv.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.h)
+## Edit [src/IRrecv.h](../blob/master/src/IRrecv.h)
 
 ### Adding a proto for the decode function.
 Add the following in the appropriate/obvious place in the `private:` section of `class IRrecv`:
@@ -210,7 +210,7 @@ Add the following in the appropriate/obvious place in the `private:` section of 
 #endif  // DECODE_TESTEXAMPLE
 ```
 
-## Edit [src/IRrecv.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.cpp)
+## Edit [src/IRrecv.cpp](../blob/master/src/IRrecv.cpp)
 
 ### Add the new decoder to the main `IRrecv::decode` routine.
 You need to add your new `decodeTestExample()` function to the main `IRrecv::decode()` function.
