@@ -192,6 +192,22 @@ See the [guide entry](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Libra
 
 # Modifying the library to add the ability to decode the messages
 
-All the steps up to and including [Create a new decode number for the protocol](#create-a-new-decode-number-for-the-protocol) need to have been completed before you can perform these steps.
+**All** the steps up to and including [Create a new decode number for the protocol](#create-a-new-decode-number-for-the-protocol) **need** to have been completed before you can perform these steps.
 
-TODO.
+## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+### Enabling the `sendTestExample()` code.
+Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h) in the appropriate place. i.e. Adjacent to `SEND_TESTEXAMPLE`.
+
+## Edit [src/IRrecv.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.h)
+
+### Adding a proto for the decode function.
+Add the following in the appropriate/obvious place in the `private:` section of `class IRrecv`:
+```
+#if DECODE_TESTEXAMPLE
+  bool decodeTestExample(decode_results *results, const uint16_t nbits = kTestExampleBits,
+                         const bool strict = true);
+#endif  // DECODE_TESTEXAMPLE
+```
+
+
+ToDo: Add the rest of receive/decode etc.
