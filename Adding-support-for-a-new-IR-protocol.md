@@ -62,6 +62,9 @@ That means, you can capture IR messages and they can be converted to a long, sin
 If there is already a file for the device under [src/ir_*.cpp](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/src), you should add to that. If not, then copy a simple protocol (such as [ir_Inax.cpp](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Inax.cpp) to `src/ir_YourProtocol.cpp` and use the generated code in place of the existing `void IRsend::sendInax()` routine. Do a search & replace and other obvious edits you may need to make it suit what you are adding.
 
 ## Edit [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+### Telling the library how many bits the protocol has.
+Add `const uint16_t kTestExampleBits = NN;` where NN is the line the auto analyse tool told you it probably was to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
+
 ### Create a new **decode** number for the protocol.
 
 Search for `kLastDecodeType`. You will need to add your protocol name here to register it.
@@ -87,9 +90,6 @@ Keep the protocol name here UPPERCASE.
 
 ### Enabling the `sendTestExample()` code.
 Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h) in the appropriate place.
-
-### Telling the library how many bits the protocol has.
-Add `const uint16_t kTestExampleBits = NN;` where NN is the line the auto analyse tool told you it probably was to [src/IRremoteESP8266.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRremoteESP8266.h)
 
 ## Edit [src/IRsend.h](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRsend.h)
 
