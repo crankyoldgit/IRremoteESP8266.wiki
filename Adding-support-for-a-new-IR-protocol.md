@@ -8,7 +8,7 @@ This guide makes the assumption that the protocol is NOT larger than 64 bits.
 ## See if it is already supported first.
 
 Take a look at the [Supported Protocols](../blob/master/SupportedProtocols.md) document. See if we've already documented support for your Air Conditioner/Heat Pump.
-Obtain a IR Demodulator Hardware component, and build [this circuit](../../wiki#ir-receiving), and then compile and run the [IRrecvDumpV2](../blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino) example code on your ESP device. Monitor the serial output from the ESP module. The output should tell you what it knows about your protocol if it is supported, or list it as `UNKNOWN` if it doesn't know what it is.
+Obtain a IR Demodulator Hardware component, and build [this circuit](../wiki#ir-receiving), and then compile and run the [IRrecvDumpV2](../blob/master/examples/IRrecvDumpV2/IRrecvDumpV2.ino) example code on your ESP device. Monitor the serial output from the ESP module. The output should tell you what it knows about your protocol if it is supported, or list it as `UNKNOWN` if it doesn't know what it is.
 
 
 ## Read the FAQ and  first
