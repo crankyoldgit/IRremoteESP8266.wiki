@@ -192,4 +192,6 @@ See the [guide entry](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Libra
 
 # Modifying the library to add the ability to decode the messages
 
+All the steps up to and including [Create a new decode number for the protocol](#create-a-new-decode-number-for-the-protocol) need to have been completed before you can perform these steps.
+
 TODO.
