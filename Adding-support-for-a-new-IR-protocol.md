@@ -21,7 +21,7 @@ There are a number of automated checks that will not forgive incorrect or messy 
 
 ## Is it an air conditioner/heat pump remote?
 
-If it is, or the protocol is larger than 64 bits you probably want to follow [these steps](Adding-support-for-a-new-AC-protocol) instead.
+If it is, or the protocol is larger than 64 bits you will probably want to follow [these steps](Adding-support-for-a-new-AC-protocol) after doing this steps.
 
 ## Obtain the make & model number of the controlled device **AND** the IR remote.
 
