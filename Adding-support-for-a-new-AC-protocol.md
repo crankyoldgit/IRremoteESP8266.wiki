@@ -61,12 +61,12 @@ That is, if the code is transmitted in Least Significant Bit First (LSB or LSBF)
   * Look to see how the numbers change with each temperature increment. If they are linear with the temperature (e.g. the increase by 1 for each degree etc) then we've probably got the bit ordering of the protocol correct. It's a 50/50 chance. If not, odds are we need to swap the bit ordering in the code.
   * Once we've confirmed we have the bit ordering correct, **only then** should you proceed to trying to work out what bits and bytes control which aspects of the AirCon. 
 
-## Adding detailed support
+## Working out the details
 
 This is where things get hard, and **you** have to a lot of analysis work. I'll break things up in to sections to attack but you don't have to do them in any particular order.
 
 The most important features you need to target are:
-* Power control (i.e. Turning the unit On and Off. See: Binary Settings.)
+* Power control (i.e. Turning the unit On and Off. See: [Binary Settings](#binary-settings).)
 * Mode control (i.e. Cool, Heat, Fan Only, Auto, Dry etc. See: Value ranges)
 * Temperature control (Which you should probably have worked out by now. See earlier. See: Value ranges)
 * Fan Speed control (How fast the fan is to run. See: Value ranges)
