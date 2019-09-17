@@ -74,7 +74,7 @@ The most important features you need to target are:
 * The message checksum(s) (Often Air Conditioner remotes are long and to make sure the message hasn't been corrupted they have some verification code built into the message. **If** a/c messages have a checksum(s), then working out how to calculate it will be required to be able to dynamically create a new valid A/C message. Thus, it's a requirement if you want the library to be able to create and send a new A/C message. It isn't required to _just_ decode a message.
 
 
-###  Binary Settings
+### Binary Settings
 These are A/C settings that are typically controlled by a single "bit" in the hex code. e.g. An option that can only be _"on"_ or _"off"_. For instance, _"Health"_, _"Ion Filter"_, or _"Turbo"_ settings are often a Binary Settings controlled by a single bit in the message. _"Power"_ is often a binary setting too, but some A/Cs have special messages that either toggle the A/C unit from off to on and on to off with the exact same bit in a message, or even have an entirely different and unique message for controlling this.
 The best way to detect these is to try to have the remote produce a code that has the least number of bits set to `1` (on). e.g. a `0` bit is typically off, or the default for a setting. The more `0`s in a code the better for making these settings stand out easier.
 
@@ -83,3 +83,14 @@ In your spreadsheet, you'll find that a certain byte/nibble will always alternat
 It's often useful to use a program or web page that will help you convert from Hex to Binary. This will allow you to see which bit changes from `1` to `0` and back to `1` etc.
 
 For example, let's say that `state[5]` changes when we toggle the _power_ setting. It changes from `0x8A` (on) to `0x0A` (off). If you convert those hex values to binary, you'd get `0b10001010` (on) and `0b00001010` (off). You can now more easily see it's the left most bit (highest bit, or Most Significant Bit) that changes. Thus we can assume that the _power_ setting is controlled by the `0b10000000` bit of `state[5]`.
+
+### Value Ranges
+
+These are A/C settings that are typically controlled by a group of "bits" in the hex code. e.g. A setting that has more than just _"on"_ or _"off"_. For instance, _"Mode"_, _"Temperature"_, or _"Fan Speed"_ settings are often a Range Settings controlled by a cluster of bits in the message. They can vary from only two bits to multiple bytes in size. The size is at a minimum, determined by the amount of information needed to be stored. e.g. Often there are 5+ operation modes (Cool, Heat, Fan Only, Auto, Dry etc.) 5 in binary is `0b101`. Thus it need _at least_ 3 bits to store the information. Often, due to who designed the protocol, they may use more bits than the absolute minimum for what ever reasons they saw fit at the time. Often if a range is only 3 bits long (using the current example) they will store it in it's own distinct nibble (the upper or lower 4 bits of a byte).
+
+e.g. Let's say your spreadsheet shows that `state[3]` changes when you change operation mode on the remote.
+`0x20` for Auto, `0x21` for Cool, `0x22` for Heat, etc up to `0x25` for Dry. Only the last half of the byte (or nibble) is changing. If we do the same trick of looking at it in binary notation per [Binary Settings](#binary-settings), you get `0b0010000` for Auto, `0b0010001` for Cool, `0b0010010` for Heat, etc up to `0b0010101` for Dry. As you can see, only the last three bits ever change when the mode changes. We could say that the a/c's _mode_ is controlled by the last three (or lowest 3, or the 3 Least Significant) bits of `state[3]`. Or we can say `0b00000111` in binary (`0x07` in hex) are the controls (or masks) for the operating _mode_.
+
+Temperatures often have a range of a minimum of 16C to a maximum of 31C. Sometimes the manufacture only stores the difference from the minimum temp in the message. i.e. 31 - 16 = 15. 15 in binary is `0b1111`, thus fitting in a nibble, where sometimes they store the whole number. i.e. 31 is `0b11111`, 5 bits. When it extends over a nibble, they tend to dedicate an entire byte to it.
+
+ 
