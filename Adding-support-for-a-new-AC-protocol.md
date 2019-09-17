@@ -67,9 +67,9 @@ This is where things get hard, and **you** have to a lot of analysis work. I'll 
 
 The most important features you need to target are:
 * Power control (i.e. Turning the unit On and Off. See: [Binary Settings](#binary-settings).)
-* Mode control (i.e. Cool, Heat, Fan Only, Auto, Dry etc. See: Value ranges)
-* Temperature control (Which you should probably have worked out by now. See earlier. See: Value ranges)
-* Fan Speed control (How fast the fan is to run. See: Value ranges)
+* Mode control (i.e. Cool, Heat, Fan Only, Auto, Dry etc. See: [Value ranges](#value-ranges))
+* Temperature control (Which you should probably have worked out by now. See earlier. See: [Value ranges](#value-ranges))
+* Fan Speed control (How fast the fan is to run. See: [Value ranges](#value-ranges))
 & potentially, the hardest to decode:
 * The message checksum(s) (Often Air Conditioner remotes are long and to make sure the message hasn't been corrupted they have some verification code built into the message. **If** a/c messages have a checksum(s), then working out how to calculate it will be required to be able to dynamically create a new valid A/C message. Thus, it's a requirement if you want the library to be able to create and send a new A/C message. It isn't required to _just_ decode a message.
 
