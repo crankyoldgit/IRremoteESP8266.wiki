@@ -199,4 +199,10 @@ Similar to the previous type, instead of a sequence sent normally, and then sent
 
 Working these integrity values is often the hardest part of getting a protocol supported.
 
+### Knowing when you're done _'Working out the details'_
+Basically, you're finished when you can explain _for every bit that changes_ between messages, what every bit does or controls, or why it changes. There are often bits/parts of the message that never change, you don't need to be able to explain those. Just the bits that can change.
 
+Remember, you don't need to document **every** feature. Most people don't need the clock, or the timer functions, or the special mode that allows the remote to tell the A/C unit what the current temperature is where it is etc.
+Stick to the basics of Power, Mode, Temp, & Fan Speed first; Oh and the dreaded checksum if you ever want to be able create your own messages. You can always add/decode the other features later.
+
+Once you can do that, you're pretty much done with the _analysis phase_ and we can move on to coding it all up somehow.
