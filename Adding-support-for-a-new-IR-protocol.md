@@ -116,10 +116,20 @@ This just lets the library know to use `results->state[]` rather than `results->
 ## Edit [src/IRsend.h](../blob/master/src/IRsend.h)
 
 ### Adding a proto for the send function.
-Add the following in the appropriate/obvious place:
+Add the following in the appropriate/obvious place;
+for `=< 64` bit protocols:
 ```
 #if SEND_TESTEXAMPLE
   void sendTestExample(const uint64_t data, const uint16_t nbits = kTestExampleBits,
+                       const uint16_t repeat = kNoRepeat);
+#endif  // SEND_TESTEXAMPLE
+```
+
+for `> 64` bit protocols:
+```
+#if SEND_TESTEXAMPLE
+  void sendTestExample(const unsigned char data[],
+                       const uint16_t nbytes = kTestExampleStateLength,
                        const uint16_t repeat = kNoRepeat);
 #endif  // SEND_TESTEXAMPLE
 ```
@@ -130,7 +140,9 @@ Add the following in the appropriate/obvious place:
  Add the number of bits to the `uint16_t IRsend::defaultBits(const decode_type_t protocol)` function in the obvious place.
 
 ### Update the `IRsend::send()` function
-Add to the _64 bit_ `IRsend::send()` function.
+Please put it in alphabetical order to keep things nice. :)
+#### <= 64 bits
+Add to the _uint64_t data_ version of the `IRsend::send()` function.
 i.e. `bool IRsend::send(const decode_type_t type, const uint64_t data, const uint16_t nbits, const uint16_t repeat)`
 
 The following:
@@ -142,7 +154,18 @@ The following:
 #endif  // SEND_TESTEXAMPLE
 ```
 
-Please put it in alphabetical order to keep things nice. :)
+#### > 64 bits
+Add to the _uint8_t state[]_ version of the `IRsend::send()` function.
+i.e. `bool IRsend::send(const decode_type_t type, const uint8_t state[], const uint16_t nbytes);`
+
+The following:
+```
+#if SEND_TESTEXAMPLE
+    case TESTEXAMPLE:
+      sendTestExample(state, nbytes);
+      break;
+#endif  // SEND_TESTEXAMPLE
+```
 
 ### Edit [test/Makefile](../blob/master/test/Makefile)
 
@@ -253,6 +276,14 @@ If you didn't add it earlier, append to the end of the file:
 ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
 ```
+
+## Edit [IRutils.cpp](../blob/master/src/IRutils.cpp)
+### Update the `hasACState()` function.
+You need to do this step **if and only if** the protocol you are adding uses the `results->state[]` method of storing the protocol message. e.g. When you message is >= 64 bits. If not, you can safely skip this step.
+
+Basically, if it does, you need to add the following line in the correct alphabetical spot:
+`    case TESTEXAMPLE:`
+This just lets the library know to use `results->state[]` rather than `results->value` for the protocol.
 
 ***
 ## _**Congratulations!**_ If everything went well you should now be able to compile and decode using the `IRrecv::decode()` function.
