@@ -207,3 +207,14 @@ Remember, you don't need to document **every** feature. Most people don't need t
 Stick to the basics of Power, Mode, Temp, & Fan Speed first; Oh and the dreaded checksum if you ever want to be able create your own messages. You can always add/decode the other features later.
 
 Once you can do that, you're pretty much done with the _analysis phase_ and we can move on to coding it all up somehow.
+
+# Converting it into C++ code
+
+It comes down to mostly two options:
+
+## Create an issue and wait.
+If you've done all the steps in this and related documents, and it works, then create an _new_ Issue, and put all the relevant information in to it. @crankyoldgit will eventually get around to adding it, and asking you for more data, and heaps of questions etc. It could take days, it could take weeks. It depends on a lot of factors, and how good your data and documentation are.
+
+## Write it yourself and contribute.
+
+There are plenty of examples in the library to crib & copy from to get an idea of how to do it. There is always help available via logging an Issue if you need help.
