@@ -84,8 +84,10 @@ becomes
   kLastDecodeType = TESTEXAMPLE,
 };
 ```
-
 Keep the protocol name here UPPERCASE.
+
+### Enabling the `sendTestExample()` code.
+Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place.
 
 ## Edit [IRutils.cpp](../blob/master/src/IRutils.cpp)
 
@@ -104,9 +106,12 @@ In the appropriate alphabetical place add:
       result = F("TESTEXAMPLE");
       break;
 ```
+### Update the `hasACState()` function.
+You need to do this step **if and only if** the protocol you are adding uses the `results->state[]` method of storing the protocol message. e.g. When you message is >= 64 bits. If not, you can safely skip this step.
 
-### Enabling the `sendTestExample()` code.
-Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place.
+Basically, if it does, you need to add the following line in the correct alphabetical spot:
+`    case TESTEXAMPLE:`
+This just lets the library know to use `results->state[]` rather than `results->value` for the protocol.
 
 ## Edit [src/IRsend.h](../blob/master/src/IRsend.h)
 
