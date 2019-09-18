@@ -42,11 +42,16 @@ It's often helpful to break up each `state[]` code into each byte (That's two He
 Most AirCon config settings tends to be sole confined to a single byte, or half of the byte (called a _Nibble_). Doing the above will help make any setting changes stand out. You will want this for later.
 
 ### Example spreadsheets
+There is no correct or best way to construct your spreadsheet, but here are some examples. Set it up which ever way suits you initially to help yourself decode it.
+I will strongly suggest you use [Google Sheets](https://docs.google.com/spreadsheets/u/0/?tgif=d) or some similar service that allows you to make a spreadsheet public and is always up to date. Excel or OpenOffice is fall back, but remember not everyone has this software. A web-based service allows pretty much anyone to access the document read-only and no-one has to keep downloading the latest version etc.
+
 * [Hitachi](https://docs.google.com/spreadsheets/d/1oY_bNaFLmCt-Fu7lKBoQNOIQ1IfCY3-3j6nOzg2e8rQ/edit#gid=1144408088)
 * [Daikin2](https://docs.google.com/spreadsheets/d/1f8EGfIbBUo2B-CzUFdrgKQprWakoYNKM80IKZN4KXQE/edit#gid=1822437752)
 * [Mitsubishi](https://docs.google.com/spreadsheets/d/1f8EGfIbBUo2B-CzUFdrgKQprWakoYNKM80IKZN4KXQE/edit#gid=312397579)
 * [Daikin BRC52B63](https://docs.google.com/spreadsheets/d/1y34UQ1pMr9jU-STCydHa5B_sdOG9Y7nYshcntw7aQwk/edit#gid=0)
 * [Samsung](https://docs.google.com/spreadsheets/d/1ZD4moUzS5CmXVjuh7zzbWLzFV639p6csBjM6LnYbqgA/edit#gid=0)
+
+When it's ready, remember to share it _read-only_ to the entire world. If you can, enable comments so people can ask questions and/or provide feedback. When the protocol is all finished, please don't delete the document. That way people can always reference back to it if needed.
 
 ## Log an issue (or fork your own branch and send a PR) to add experimental support for the protocol.
 
