@@ -134,7 +134,7 @@ The most common form is a checksum byte. When you've been analysing the message 
 It is often the very last byte of the message. Sometimes, if the message structure has multiple data sections to it, it may be at the end of each sections.
 
 There are many ways this value can be calculated. In order of most likely to least likely:
-##### A sum of the preceding bytes.
+##### 1. A sum of the preceding bytes.
 The total of which is trimmed to fit inside a byte (or a nibble). If the whole last byte seems to change, it's often _the sum of all the previous bytes of the section or message, [modulo](https://en.wikipedia.org/wiki/Modulo_operation) 256, or written in most common computer languages `% 256`.
 Lets say there are ten bytes in a message: `state[10] = {0x80, 0x00, 0x00, 0x12, 0x00, 0xBE, 0x00, 0x7C, 0x00, 0xCC};`
 Adding up the first nine bytes:
@@ -142,17 +142,17 @@ Adding up the first nine bytes:
 
 "A sum of the preceding ..." are fairly easy to identify. The checksum value tends to increase by the same amount as a single _data_ byte does earlier in the message. e.g. If when you look at the temp values you collected earlier to help determine the bit ordering of the message, you look at the temp byte. If the data value went from `0x11` to 0x12` when you increased the temperature by 1 degree, the checksum should also increase by 1 too.
 
-##### A sum of the preceding nibbles.
+##### 2. A sum of the preceding nibbles.
 Just like above, instead of adding whole bytes together, each 4-bit nibble is added together and typically _mod 16_'ed. ( `% 16`).
 e.g.
 `0x8 + 0x0 + 0x0 + 0x0 + 0x0 + 0x0 + 0x1 + 0x2 + 0x0 + 0x0 + 0xB+ 0xE + 0x0 + 0x0 + 0x7 + 0xC + 0x0 + 0x0 = 0x37`
 `0x37 % 16 = 0x7`, so we would expect a value of `0x7` somewhere in the checksum byte.
 Note: With this approach, sometimes the other half of the checksum byte is also included in the total, so try that too.
 
-##### A sum of the preceding data but with an initial start.
+##### 3. A sum of the preceding data but with an initial start.
 Try the above two methods, but check if the result is always off by some value. Sometimes they include some hidden constant value to the calculation. e.g. If your result is always off by say 7. Then this might be the culprit.
 
-##### [Exclusive Or (XOR)](https://en.wikipedia.org/wiki/Exclusive_or) byte or nibble.
+##### 4. [Exclusive Or (XOR)](https://en.wikipedia.org/wiki/Exclusive_or) byte or nibble.
 Similar to the "sum of" possibilities above, instead of addition (`+`), the data is xor'ed (`^`) together into the last byte or nibble.
 Lets say there are five bytes in a message: `state[5] = {0x83, 0x7F, 0x12, 0x00, 0xEE};`
 The math for that is the first four byte `0x83 ^ 0x7F ^ 0x12 ^ 0x00 = 0xEE`. It matches the last byte, we probably have a winner.
@@ -162,14 +162,14 @@ e.g. `0x8 ^ 0x3 ^ 0x7 ^ 0xF ^ 0x1 ^ 0x2 ^ 0x0 ^ 0x0 ^ 0xE = 0xE`
 XOR check values are often noticeable by how widely the check value changes. It tends to jump all over the place, not in step with an increment to a data byte value.
 If the only change in the data is single bit (i.e. A [Binary Settings](#binary-settings)), then the corresponding bit should also flip in the check value. e.g. if the top bit of a byte/nibble changes from 0 to 1, then the top bit of the check value should change form a 1 to a 0.
 
-##### Sum of just the lower nibbles.
+##### 5. Sum of just the lower nibbles.
 Now we are getting into the rare/uncommon methods.
 Like the earlier "sum of"s, but just the lower or upper half of a byte.
 
-##### Odd "sum of"s.
+##### 6. Odd "sum of"s.
 Some protocols have bytes which are deliberately skipped in the calculations. Some ofthem have a series of calculations based on the lower nibbles of bytes, and then for the upper nibbles for other bytes. **Shrug**. It can get plain weird.
 
-##### Some of all the binary `1`'s in the message.
+##### 7. Sum of all the binary `1`'s in the message.
 The Samsung A/C protocol calculated it's integrity check value by counting all the `1` bits in all the preceding bytes.
 e.g. `{0x12, 0x34, 0x56}` converted to binary `{0b00010010, 0b00110100, 0x01010110}` which means `2 x 1's + 3 x 1's + 4 x 1's == 9`, thus a check value of `9`
 
@@ -178,22 +178,23 @@ e.g. `{0x12, 0x34, 0x56}` converted to binary `{0b00010010, 0b00110100, 0x010101
 ***
 Some devices opt for a simpler approach, or even in combination to Check Bytes.
 
-##### Sending the message twice.
+##### 1. Sending the message twice.
 The listening device records the first message, and immediately waits to hear the exact same message again with in a certain short time period. If it doesn't get it, it ignores the message entirely.
 
 This is often characterised by having a complete duplication in the series of bytes in the `state[]` value. This can often be _solved_ by just setting the `repeat` argument to `1` in your `sendBlah()` routine's proto.
 
-##### Inverting all the bits.
+##### 2. Inverting all the bits.
 Some integrity checks are not limited to a single byte. They replay the same (or part of the) message but flip all the data bits in the whole (or part) of the message.
 e.g. `state[4] = {0x12, 0xF7, 0xED, 0x08};`
 It's really on a message of `{0x12, 0xF7}` with the other half inverted. The symbol for inverting in C++ is `~`.
-That is: `0x12 == ~0xED` and `0xF7 == ~0x08`
+That is: `0x12 == ~0xED` and `0xF7 == ~0x08`; or in binary `0b00010010 == ~0b11101101` and `0b11110111 == ~0b00001000`.
+i.e. `1`s become `0`s and `0`s become `1`s.
 
 Like previously, sometimes it's the whole byte, some times it done at the level of a nibble.
 
 This can often be best spotted that there is always two bytes that change for every setting, and neither of those bytes is not the _last_ byte of the message or section.
 
-##### Inverting every second byte.
+##### 3. Inverting every second byte.
 Similar to the previous type, instead of a sequence sent normally, and then sent inverted, it's done at the _per byte_ level. Using the same data as the last type: `state[4] = {0x12, 0xED,  0xF7, 0x08};` where again: `0x12 == ~0xED` and `0xF7 == ~0x08`
  
 
