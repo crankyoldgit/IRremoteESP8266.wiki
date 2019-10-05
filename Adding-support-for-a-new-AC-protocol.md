@@ -71,7 +71,73 @@ That is, if the code is transmitted in Least Significant Bit First (LSB or LSBF)
   * Capture & Record the the ENTIRE temperature range starting from the lowest temperature the remote/aircon can do, and step up every smallest temperature increment you can until you reach the highest temp.
   * Try to find which part of the hex code changes when you do this. Typically the last byte (the last two hexidecimal numbers) are often the checksum for the message. It is often safe to ignore those for the moment for now.
   * Look to see how the numbers change with each temperature increment. If they are linear with the temperature (e.g. the increase by 1 for each degree etc) then we've probably got the bit ordering of the protocol correct. It's a 50/50 chance. If not, odds are we need to swap the bit ordering in the code.
-  * Once we've confirmed we have the bit ordering correct, **only then** should you proceed to trying to work out what bits and bytes control which aspects of the AirCon. 
+  * Once we've confirmed we have the bit ordering correct, **only then** should you proceed to trying to work out what bits and bytes control which aspects of the AirCon.
+
+### Example analysis
+Lets say you capture the temperature range for a fictional simplified A/C by "Cranky Air". You use `IRrecvDumpV2` and collect temperature settings for 16C to 20C.
+
+| Settings Desc. | state[] |
+| --- | --- |
+| Auto Mode, 16C | 0x80, 0x00, 0x10, 0x23, 0x32 |
+| Auto Mode, 17C | 0x80, 0x00, 0x20, 0x23, 0x42 |
+| Auto Mode, 18C | 0x80, 0x00, 0x30, 0x23, 0x52 |
+| Auto Mode, 19C | 0x80, 0x00, 0x40, 0x23, 0x62 |
+| Auto Mode, 20C | 0x80, 0x00, 0x50, 0x23, 0x72 |
+
+If you look at the above data, you start to notice that _only_ two columns are changing. e.g.
+
+| Settings Desc. | state[] |
+| --- | --- |
+| Auto Mode, 16C | 0x80, 0x00, **0x10**, 0x23, **0x32** |
+| Auto Mode, 17C | 0x80, 0x00, **0x20**, 0x23, **0x42** |
+| Auto Mode, 18C | 0x80, 0x00, **0x30**, 0x23, **0x52** |
+| Auto Mode, 19C | 0x80, 0x00, **0x40**, 0x23, **0x62** |
+| Auto Mode, 20C | 0x80, 0x00, **0x50**, 0x23, **0x72** |
+
+In this case, it's kind of obvious that both columns are increasing by one (in a manner, technically by 16 but lets skip that technicality for now). This indicates we've probably got the bit order correct, and we've narrowed down the byte that controls the temperature to either `state[2]` or `state[4]`.
+
+If the bit order was wrong (reversed) the data might look like this:
+
+| Settings Desc. | state[] with reversed bits |
+| --- | --- |
+| Auto Mode, 16C | 0x01, 0x00, **0x08**, 0x34, **0x4C** |
+| Auto Mode, 17C | 0x01, 0x00, **0x04**, 0x34, **0x42** |
+| Auto Mode, 18C | 0x01, 0x00, **0x0C**, 0x34, **0x4A** |
+| Auto Mode, 19C | 0x01, 0x00, **0x02**, 0x34, **0x46** |
+| Auto Mode, 20C | 0x01, 0x00, **0x0A**, 0x34, **0x4E** |
+
+i.e. Nothing obvious in a linear sequence. Numbers seem to jump around etc.
+If that is the data pattern you are seeing, then the bit order is probably wrong. Try reversing the binary values. e.g. `0b01010000` -> `0b00001010`
+
+So lets go back to the second table. We have two columns that are changing in lock step with each other. Either could be the byte responsible for controlling the temperature.
+
+Often A/Cs have [check value](#integrity-checks) on their data. This often shows itself like this example. If a value changes, the checksum will change too. Often the [check value](#integrity-checks) is the last byte in the message sequence. So, it's most likely that temperature is controlled by `state[2]`.
+
+Let's try to confirm our new hypothesis, by changing some other part of the message/remote settings. Let's change operation modes, but keep the temperature setting constant.
+
+| Settings Desc. | state[] |
+| --- | --- |
+| Auto Mode, 16C | 0x80, 0x00, 0x10, 0x23, 0x32 |
+| Cool Mode, 16C | 0x81, 0x00, 0x10, 0x23, 0x33 |
+| Heat Mode, 16C | 0x82, 0x00, 0x10, 0x23, 0x34 |
+| Fan Mode, 16C | 0x84, 0x00, 0x10, 0x23, 0x36 |
+| Dry Mode, 16C | 0x88, 0x00, 0x10, 0x23, 0x3D |
+
+We look at the data, and this time we notice again, that only two columns changed. `state[0]` & `state[4]`. e.g.
+
+| Settings Desc. | state[] |
+| --- | --- |
+| Auto Mode, 16C | **0x80**, 0x00, 0x10, 0x23, **0x32** |
+| Cool Mode, 16C | **0x81**, 0x00, 0x10, 0x23, **0x33** |
+| Heat Mode, 16C | **0x82**, 0x00, 0x10, 0x23, **0x34** |
+| Fan Mode, 16C | **0x84**, 0x00, 0x10, 0x23, **0x36** |
+| Dry Mode, 16C | **0x88**, 0x00, 0x10, 0x23, **0x3D** |
+
+This new data gives us a new perspective on working out what bytes control what. As we noted earlier, `state[4]` changed in the earlier temperature data capture too, and `state[2]` **does not** change in these captures. As we didn't change the temperature, we can fairly confident that `state[4]` is the [check value](#integrity-checks), `state[2]` is the byte that controls the temperature. Additionally we can make a good guess that `state[0]` is most likely the byte that controls the operating mode of the A/C.
+
+We can also make an even better guess that the lower half (nibble) of `state[0]` is what controls the mode. i.e.
+Auto = 0, Cool = 1, Heat = 2, Fan = 4, & Dry = 8.
+As an exercise, look at those values in binary. You might be able to work out how/why the A/C is using those values to control the mode.
 
 ## Working out the details
 
