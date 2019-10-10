@@ -69,7 +69,7 @@ $ make run_tests
     1. Update `version` in `library.json` & `version=` in `library.properties` accordingly.
     1. All three **must** be the same.
 1. Update the version information in the documentation:
-    1. Update _"Now Available"_ section in `README.md`.
+    1. Update _"Now Available"_ sections in `README.md` & `README_??.md`.
     1. Update `ReleaseNotes.md` and add a new section for the new release.
         - `git log` should show you the change history.
         - Update the date to today's date for the new release.
