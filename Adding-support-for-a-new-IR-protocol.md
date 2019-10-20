@@ -156,7 +156,7 @@ The following:
 
 #### > 64 bits
 Add to the _uint8_t state[]_ version of the `IRsend::send()` function.
-i.e. `bool IRsend::send(const decode_type_t type, const uint8_t state[], const uint16_t nbytes);`
+i.e. `bool IRsend::send(const decode_type_t type, const unsigned char *state, const uint16_t nbytes)`
 
 The following:
 ```
