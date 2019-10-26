@@ -131,3 +131,79 @@ Thus, I offer/assist with the coding stages of adding a new protocol (provided y
 I'll answer questions or help if you get stuck on something tricky. However, as I have done so many protocol reverse engineering for this library already, & I have no vested interest in controlling <b>your</b> specific A/C brand and model. I no longer feel the need to do this for other people in my free time. The coding and support I already freely offer amounts to typically 8-16 hours of programming per protocol. In exchange for my time, I expect you to put in some effort too. i.e. The Analysis. That phase can take about the same amount of time too.
 
 So, no. I will not deconstruct the A/C protocol for you. I will help you do it, but if you don't put in any effort, don't expect me to.
+
+==Can I send arbitrary data with this library? e.g. ASCII text.==
+<b>Short answer</b>: <i>No.</i> This library does not offer any <i>easy</i> or <i>simple</i> interface to send arbitrary chunks of data from one device to another via IR.
+
+<b>Long answer</b>: <i>Yes.</i> It <i>sort-of</i> can, but you will have do some coding work on your own to do it.
+
+There are several ways you can transmit arbitrary data using this library, but the library is not designed to do that.
+The library is based around emulating existing known protocols used by various micro-controllers and consumer devices.
+
+So, your options are:
+<ol>
+<li>(<i>Easy</i>) Send only a few bytes at a time. i.e. Co-opt an existing simple IR protocol.
+A lot of IR protocols have some internal structures and checks to ensure corrupt messages are ignored. You will have to choose a protocol that has limited checks and the payload is big enough to send the amount of data you want to send in a single message.
+<ul>
+<li><i>Sending 32 bits of data:</i> Use [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Whynter.cpp IRsend::sendWhynter()] will let you send arbitrary data i.e. no check bits or patterns.<p>
+Alternatively, the most common/abused protocol is NEC. [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_NEC.cpp IRsend::sendNEC()] will let you also send 32 bits of data, but it will be detected as one of two protocols depending on the payload. NEC has a specific bit/check pattern, if the payload follows that pattern it will be detected as <code>NEC</code>, if it doesn't it will be detected as <code>NEC_LIKE</code>. i.e. You will have to check that the protocol to see if it is either <code>NEC</code> or <code>NEC_LIKE</code>.</li>
+<li><i>Sending 48 bits of data:</i> [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Goodweather.cpp IRsend::sendGoodweather()].<p>
+Not as fast, but more data (48 bits). It duplicates the message by sending an inverted copy a byte for every byte it sends. So, more reliable, but at least twice as long a message.</li>
+</ul>
+<i>Suggestions only.</i><br>
+The <i>sending</i> end:
+```
+uint64_t data = 0x1234567890AB;
+IRsend irsend(4);  // Send using GPIO 4.
+irsend.begin();
+irsend.sendGoodweather(data);
+```
+The <i>receiving</i> end:
+```
+// Use code similar to https://github.com/crankyoldgit/IRremoteESP8266/blob/master/examples/IRrecvDemo/IRrecvDemo.ino
+  if (irrecv.decode(&results)) {
+    if (results.decode_type == decode_type_t::GOODWEATHER) {  // Did we get an Goodweather message?
+      // print() & println() can't handle printing long longs. (uint64_t)
+      serialPrintUint64(results.value, HEX);  // // We did. So print the integer in Hexidecimal.
+    }
+    irrecv.resume();  // Receive the next IR message.
+  }
+```
+<li>(<i>Moderate</i>) Send a "short string's worth" of data at a time. i.e. Co-opt an Air-Conditioner message.<p>
+Most air-conditioner IR messages are quite long. They often use an array of bytes as the message to be sent. However, as they are quite long, they often have specific byte signatures or elaborate checks in them to ensure nothing has corrupted the message during transmission.<p>
+
+Currently the longest A/C message that has a known single check value at the end of the message is [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/ir_Hitachi.cpp IRsend::sendHitachiAC()]. You could use it to send a <i>uint8_t data[kHitachiAcStateLength - 1]</i> array. That's 28 bytes in total including the checksum byte. So 27 usable bytes. 26 usable bytes if you are using a null-terminated string.
+To calculate the checksum use the <code>IRHitachiAC</code> class object, or you need to do it yourself.<p>
+<i>Suggestions only.</i><br>
+The <i>sending</i> end:
+```
+// Send a short (sub-27 byte string).
+
+// Method 1: Use the IRHitachiAC object.
+IRHitachiAC ac(4);  // Send using GPIO 4.
+ac.setRaw("Hello World! Method 1");
+ac.send();
+
+// Method 2: Handle the checksum yourself.
+char data_to_send[kHitachiAcStateLength] = "Hello World! Method 2";
+IRsend irsend(4);  // Send using GPIO 4.
+irsend.begin();
+// Calculate & set the checksum.
+data_to_send[kHitachiAcStateLength - 1] = IRHitachiAC::calcChecksum(data_to_send);
+irsend.sendHitachiAC(data_to_send);
+```
+The <i>receiving</i> end:
+```
+// Use code similar to https://github.com/crankyoldgit/IRremoteESP8266/blob/master/examples/IRrecvDemo/IRrecvDemo.ino
+  if (irrecv.decode(&results)) {
+    if (results.decode_type == decode_type_t::HITACHI_AC) {  // Did we get an HitachiAC message?
+      Serial.println(results.state);  // We did. So print the text.
+    }
+    irrecv.resume();  // Receive next IR message.
+  }
+```
+</li>
+
+<li>(<i>Hard</i>) Design & write your own IR protocol sender and decoder.<p>
+I'm not going to go into this here & now, but it's not going to be easy. In short, take a look at an existing A/C protocol and adapt what you need. If you need help, just lodge an issue.
+</li></ol>
