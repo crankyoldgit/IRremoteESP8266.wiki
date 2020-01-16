@@ -7,6 +7,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
    * Pin 0/D3: Can interfere with the boot/program mode & support circuits.
    * Pin 1/TX/TXD0: Any serial transmissions from the ESP8266 will interfere.
    * Pin 3/RX/RXD0: Any serial transmissions to the ESP8266 will interfere.
+   * Pin 16/D0: Has no interrupts on the ESP8266, so can't be used for IR receiving with this library.
    * Avoid I2C pins for IR sending or receiving if you are using I2C.
 1. Check what [version](https://github.com/markszabo/IRremoteESP8266/blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
 1. Check you are using the correct sized variables & values. Unlike your PC/Linux box, integers (int) on this platform are 16bit, longs are only 32bit. If you need more than 32 bits, you need 'long long's which are 64 bit. If you are using a constant in your code append a 'L' for longs or 'LL' for long longs.
