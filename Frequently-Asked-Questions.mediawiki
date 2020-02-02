@@ -216,7 +216,7 @@ It's likely that the other library is interrupting the sensitive timing required
 
 An easy way to potentially work around this is to run the <code>IRsend</code> functions on the second (1) CPU, and leave what ever is interfering with it to run on the first (0) CPU.
 
-e.g. (Kudos to @playrobotics-alex)
+e.g. (Kudos to [https://github.com/playrobotics-alex @playrobotics-alex])
 ```
 TaskHandle_t send_ir_task;
 IRsend irsend(18);
