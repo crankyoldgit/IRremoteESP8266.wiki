@@ -207,3 +207,46 @@ The <i>receiving</i> end:
 <li>(<i>Hard</i>) Design & write your own IR protocol sender and decoder.<p>
 I'm not going to go into this here & now, but it's not going to be easy. In short, take a look at an existing A/C protocol and adapt what you need. If you need help, just lodge an issue.
 </li></ol>
+
+==Some other library (e.g. Bluetooth) is interfering with 'IRsend'! What can I do? [ESP32]==
+
+See [https://github.com/crankyoldgit/IRremoteESP8266/issues/1031 Issue #1031] for more details.
+
+It's likely that the other library is interrupting the sensitive timing required by the <code>IRsend</code> class/object.
+
+An easy way to potentially work around this is to run the <code>IRsend</code> functions on the second (1) CPU, and leave what ever is interfering with it to run on the first (0) CPU.
+
+e.g. (Kudos to @playrobotics-alex)
+```
+TaskHandle_t send_ir_task;
+IRsend irsend(18);
+
+void send_ir_f(void *param) {
+    irsend.begin();
+    delay(100);
+    while (1) {
+        unsigned long t1 = micros(), t2;
+        irsend.sendSony(0x6666, 16, 2);
+        delay(100);
+        t2 = micros();
+        Serial.printf("round of ir takes %ld micros\n", (t2 - t1));        
+    }
+}
+
+
+void setup() {
+    ... 
+    xTaskCreatePinnedToCore(
+        send_ir_f,     /* Task function. */
+        "Send IR code",    /* name of task. */
+        2000,           /* Stack size of task */
+        NULL,           /* parameter of the task */
+        1,              /* priority of the task */
+        &send_ir_task, /* Task handle to keep track of created task */
+        1); 
+    ...
+}
+```
+
+P.S. No help will be give on converting your code to use Tasks like this. That is far beyond the scope of this library.
+Some alternative suggestions are suggested in [https://github.com/crankyoldgit/IRremoteESP8266/issues/1031 #1031], feel free to try those too.
