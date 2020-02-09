@@ -49,7 +49,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Are you sure the remote control unit is sending properly?
    * Replace/Check the batteries.
    * Use a digital camera to check the IR LED in the remote is illuminating.
-1. Use an appropriate distance between the transmitter and the receiver. A receiver module can easily be overpowered and produce a corrupt signal if you have the IR source too close. A range of less than ~300mm is often enough to confuse the receiver. 
+1. Use an appropriate distance between the transmitter and the receiver. A receiver module can easily be overpowered and produce a corrupt signal if you have the IR source too close. A range of less than ~30mm is often enough to confuse the receiver. 
 1. Simplify the circuit. Complexity is our enemy when debugging. We suggest using this [circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-receiving) until you're sure you've got things working.
 
 ### Advanced
