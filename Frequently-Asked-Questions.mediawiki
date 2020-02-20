@@ -250,3 +250,13 @@ void setup() {
 
 P.S. No help will be give on converting your code to use Tasks like this. That is far beyond the scope of this library.
 Some alternative suggestions are suggested in [https://github.com/crankyoldgit/IRremoteESP8266/issues/1031 #1031], feel free to try those too.
+
+==My Arduino Uno etc. detects protocols fine, but doesn't on an ESP8266/ESP32. What's wrong?==
+or <i>"<code>IRrecvDumpV2</code> appears to work fine on my Uno, but when I run it on my ESP device, it gets <code>UNKNOWN</code>`s all the time."</i>
+
+A lot of the standard Arduino devices use <b>5 Volts(V)</b>. The ESP's all use <b>3.3V</b>. A commonly reported issue happens when someone is using a hardware IR receiving module that requires to be powered at <i>5V</i>. Powering it with <i>3.3V</i> causes weird operation. i.e. It can't detect IR properly. The solution is to use an IR receiver module that operates fine at <i>3.3V</i> (preferred), or <i>(See warning below first)</i> to power the module's <code>Vcc</code> pin from a <i>5V</i> source. i.e. Typically the board's <code>Vin</code> pin if you are powering your ESP board via USB.
+
+The ESP8266 has <i>5V</i>-tolerant I/O pins. So, it should handle the IR receiver module operating at <i>5V</i>.
+
+<b>WARNING:</b> The ESP32's I/O pins <b>are not</b> <i>5V</i>-tolerant! <i>You could damage your ESP32.</i><br>
+If you interface the board with <b>5V</b> <i>(or higher)</i> components, you'll <b>need</b> to do some level shifting first.
