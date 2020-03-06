@@ -260,3 +260,10 @@ The ESP8266 has <i>5V</i>-tolerant I/O pins. So, it should handle the IR receive
 
 <b>WARNING:</b> The ESP32's I/O pins <b>are not</b> <i>5V</i>-tolerant! <i>You could damage your ESP32.</i><br>
 If you interface the board with <b>5V</b> <i>(or higher)</i> components, you'll <b>need</b> to do some level shifting first.
+
+==Does this library support multiple distinct IR capture sources?==
+
+No. It only supports a single IR signal source in order to reduce IRAM/ICACHE_FLASH_ATTR and memory usage.
+IRAM is a very limited resource on the ESP8266. It is used by [https://en.wikipedia.org/wiki/Interrupt Interrupt] routines, which the IR receiving routines are.
+
+You can however, connect multiple hardware IR demodulator units together in a circuit, and use them via a single input GPIO on your ESP, and it will typically work. However, you will not be able tell which IR demodulator received the signal.
