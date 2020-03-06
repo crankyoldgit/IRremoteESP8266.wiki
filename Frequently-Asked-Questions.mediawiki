@@ -19,7 +19,7 @@ C:\Users\REDACTED\AppData\Local\Arduino15\packages\esp8266\hardware\esp8266\2.0.
 
 #define max(a,b) ((a)>(b)?(a):(b))
 ```
-Chances are you are using an old version of the [https://github.com/esp8266/Arduino Arduino core for ESP8266 WiFi chip]. You should upgrade to the [https://github.com/esp8266/Arduino/releases/latest latest version], which is currently 2.4.2.
+Chances are you are using an old version of the [https://github.com/esp8266/Arduino Arduino core for ESP8266 WiFi chip]. You should upgrade to the [https://github.com/esp8266/Arduino/releases/latest latest version]. Any ESP Arduino core version 2.4.2 or later should be fine.
 
 <br>Try following [https://github.com/esp8266/Arduino#installing-with-boards-manager these instructions] to install it correctly.
 Once installed correctly, you should go to '''Arduino -> Tools -> Board -> Boards Manager... ->''' ''(Search for 'esp8266')'', ''click on the esp8266 entry,'' '''click [Update]'''
