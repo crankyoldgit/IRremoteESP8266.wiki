@@ -9,10 +9,10 @@ Here are some of the things we expect you to try to solve problems yourself befo
    * Pin 3/RX/RXD0: Any serial transmissions to the ESP8266 will interfere.
    * Pin 16/D0: Has no interrupts on the ESP8266, so can't be used for IR receiving with this library.
    * Avoid I2C pins for IR sending or receiving if you are using I2C.
-1. Check what [version](https://github.com/markszabo/IRremoteESP8266/blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
+1. Check what [version](../../blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
 1. Check you are using the correct sized variables & values. Unlike your PC/Linux box, integers (int) on this platform are 16bit, longs are only 32bit. If you need more than 32 bits, you need 'long long's which are 64 bit. If you are using a constant in your code append a 'L' for longs or 'LL' for long longs.
 1. Check that you are using _unsigned_ values. Most codes used by the send routines are 'unsigned long's (uint32_t). Some arduino routines do not play nice with unsigned longs or unsigned long longs. e.g. toInt() only handles 'long's, not 'unsigned long' values. e.g. Use strtoul() instead. This is a common mistake made even by advanced users. Same goes for constants; Use a suffix of 'UL' or 'ULL' for those values.
-1. Check you are using the correct Baud rate on your serial terminal/monitor. _i.e. Most of the [examples](https://github.com/markszabo/IRremoteESP8266/tree/master/examples) use 115200/8-N-1. If you don't use the same Baud as the code is sending you may get no output or garbage output._
+1. Check you are using the correct Baud rate on your serial terminal/monitor. _i.e. Most of the [examples](../../tree/master/examples) use 115200/8-N-1. If you don't use the same Baud as the code is sending you may get no output or garbage output._
 
 ## Sending an IR signal
 ### Basic
@@ -22,14 +22,14 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Use a digital camera or modern smart phone to check if the IR LED is flashed.
    * May not work if it is an iPhone camera.
    * You can temporarily replace the IR LED with a normal LED if you don't have a digital camera when debugging.
-1. Simplify your circuit. Complexity is our enemy when debugging. Please try to eliminate everything else that could possibly interfere. We strongly suggest you use this [basic circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-sending) when testing.
+1. Simplify your circuit. Complexity is our enemy when debugging. Please try to eliminate everything else that could possibly interfere. We strongly suggest you use this [basic circuit](../../wiki#ir-sending) when testing.
 1. Make sure the IR LED has direct line of sight to the device you're trying to send to. LEDs typically have cone of light coming out of top of them where the signal is strongest. So point the top of the LED directly at the receiver on the device.
 1. IR LEDs don't have infinite range. Try bringing the IR LED closer to the device you want to send to.
 1. Devices can be overpowered by a bright IR LED. There is a such a thing as too close. People have reported problems where IR signals that _should just work_ but don't only because they were too close to the receiver module. 
 1. Double check where you think the IR receiver is on the device you are trying to control.
-1. Try a different IR LED. Some times you get a dud. It's uncommon, but not unheard of. LEDs are fairly easy to burn out if you've over driven them with too much current or voltage for too long. The [example circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-sending) does overdrive the IR LED on purpose. It is typically _okay-ish_ to do this for very short periods of time in the realms of milli-seconds which is what happens in typical IR code operation. Doing so will reduce the expected lifetime of the LED by a small amount with the trade off of a much brighter (better) output. If you've put too much current or voltage for too long (seconds to minutes to hours depending) you've likely fried the LED.
+1. Try a different IR LED. Some times you get a dud. It's uncommon, but not unheard of. LEDs are fairly easy to burn out if you've over driven them with too much current or voltage for too long. The [example circuit](../../wiki#ir-sending) does overdrive the IR LED on purpose. It is typically _okay-ish_ to do this for very short periods of time in the realms of milli-seconds which is what happens in typical IR code operation. Doing so will reduce the expected lifetime of the LED by a small amount with the trade off of a much brighter (better) output. If you've put too much current or voltage for too long (seconds to minutes to hours depending) you've likely fried the LED.
 1. You are using an IR LED right? A 940nm IR LED is what we are expecting you to use and works in most cases. Cheap clear ones off ebay work fine.
-1. Use the [basic example code](https://github.com/markszabo/IRremoteESP8266/blob/master/examples/IRsendDemo/IRsendDemo.ino).
+1. Use the [basic example code](../../blob/master/examples/IRsendDemo/IRsendDemo.ino).
 1. Check you are using the correct bit size/length for the protocol and the code you are trying to send. e.g. NEC codes are all 32bit, whereas Sony has 12, 15 & 20 bit protocols. A wrong bit size is an easy way to screw up sending a code. Almost all bit lengths max out at 32 bits for most common protocols. There are exceptions of course.
 
 ### Advanced
@@ -45,29 +45,30 @@ Here are some of the things we expect you to try to solve problems yourself befo
 ### Basic
 1. Find out and check what make & model of IR receiver module you have. Unlike IR LEDs, they are typically frequency specific. 38kHz ones are the common ones. However, a lot of devices and protocols use different frequencies. e.g. 36kHz, 40Khz, etc. It is possible the problem you are experiencing is a frequency mismatch.
 1. Double check you have the pin outs of the module wired correctly. While most modules look the same, there are different variants. Some swap the position of the _Vs_ and _GND_ pins. e.g. TSOP44.. & TSOP48.. vs. TSOP22.. & TSOP24..
-1. Check you are supplying the correct voltage to the IR receiver module. Also check what voltage it is sending on it's output pin. Remember that ESP8266s only work at 3.3V levels. Anything more might fry your GPIO pin/ESP module.
+1. Check you are supplying the correct voltage to the IR receiver module. Also check what voltage it is sending on it's output pin. Remember that ESP8266s only work at 3.3V & 5V levels, and ESP32s only work with 3.3V. Anything more might fry your GPIO pin/ESP module.
 1. Are you sure the remote control unit is sending properly?
    * Replace/Check the batteries.
    * Use a digital camera to check the IR LED in the remote is illuminating.
-1. Use an appropriate distance between the transmitter and the receiver. A receiver module can easily be overpowered and produce a corrupt signal if you have the IR source too close. A range of less than ~30mm is often enough to confuse the receiver. 
-1. Simplify the circuit. Complexity is our enemy when debugging. We suggest using this [circuit](https://github.com/markszabo/IRremoteESP8266/wiki#ir-receiving) until you're sure you've got things working.
+1. Use an appropriate distance between the transmitter and the receiver. A receiver module can easily be overpowered and produce a corrupt signal if you have the IR source too close. A range of less than ~30mm is often enough to confuse the receiver.
+1. Simplify the circuit. Complexity is our enemy when debugging. We suggest using this [circuit](../../wiki#ir-receiving) until you're sure you've got things working.
 
 ### Advanced
-1. Use a second ESP8266 or arduino to send a _known good_ signal. e.g. `sendNEC(0x1234, 32);`
+1. Perform the capture in a dark room, with no fluorescent lights, and no direct sunlight. Often environmental Intra-Red & electronic noise can cause significant interference with the IR signal.
+1. Use a second ESP or arduino to send a _known good_ signal. e.g. `sendNEC(0x1234, 32);`
 1. Check what the IR receiver is sending to the ESP with an oscilloscope.
 
 ### Problems decoding
-1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [kRawBuf](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L25) in [src/IRrecv.h](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h). Try upping it to 512 or larger. See also [bufsize](https://github.com/markszabo/IRremoteESP8266/blob/master/src/IRrecv.h#L107) in the `IRrecv` class initialisation.
-1. The library [example code](https://github.com/markszabo/IRremoteESP8266/tree/master/examples) doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
-1. Trust the rawData more than anything else.
+1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [kRawBuf](../../blob/master/src/IRrecv.h#L25) in [src/IRrecv.h](../../blob/master/src/IRrecv.h). Try upping it to 512 or larger. See also [bufsize](../../blob/master/src/IRrecv.h#L115-L124) in the `IRrecv` class initialisation.
+1. The library [example code](../../tree/master/examples) doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
+1. Trust the `rawData` more than anything else.
 1. When it detects it as `UNKNOWN`, the NN-bit code value reported is useless for sending purposes. In fact, it's pretty poor as a unique value for decoding too. In short, don't rely on it for anything.
 1. We don't have decoders for some protocols. Some that we do have are not enabled by default. Check the code to see what's available and enabled by default.
 
 # Reporting an Issue.
 Okay. You've tried all the basic stuff above, and it still doesn't work. Sounds like it's a legitimate issue. You've probably hit a bug or have an oddball case. Here are some of the things you can do to save you time in getting a useful response from us. Please please log an issue, so we can fix it for you and for other people.
 1. More data & info == more better. The more information we have from you, the better and faster we can help you.
-1. Tell us which [version/revision](https://github.com/markszabo/IRremoteESP8266/blob/master/library.json) of the library you are using, and when you last updated it etc. Are you using an up-to-date _master_ clone? This helps us identify what might have been a known issue and/or if it has already been fixed.
-1. Try using the [example code](https://github.com/markszabo/IRremoteESP8266/tree/master/examples) wherever possible. It helps us know what we are dealing with.
+1. Tell us which [version/revision](../../blob/master/library.json) of the library you are using, and when you last updated it etc. Are you using an up-to-date _master_ clone? This helps us identify what might have been a known issue and/or if it has already been fixed.
+1. Try using the [example code](../../tree/master/examples) wherever possible. It helps us know what we are dealing with.
 1. Simplify your code if possible. Try to reduce your code to the smallest subset that still causes the issue. That will save us time trying to sift through your code to find what might be wrong or be a bug etc.
 1. Post your _reduced_ code somewhere for us to look at. We are not mind readers. We work best when we can see what's going wrong. _"In Code We Trust."_, everything else is hearsay. Posting the code in the issue is fine. Git gist, pastebin, or git repo etc are all fine too. Bonus points if the formatting is correct.
 1. Give us a copy of your circuit diagram or point us to what one you are using. This is library is a hardware and software combination. We need both halves to be able to help iron out any issues that you are having.
