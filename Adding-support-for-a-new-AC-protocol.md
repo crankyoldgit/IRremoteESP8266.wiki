@@ -30,14 +30,14 @@ If you've added basic support (at least `decodeBlah()`) successfully, and it is 
 
 e.g. _"Power button was pressed. Remote went from 'off' to 'on' and Cool mode, with Fan at auto, no fan swing, no filters were on, led display on the aircon was on, timers were all off/disabled, the clock on the remote was at '12:00', the temperature was 25C ..."_ etc for **each** message.
 
-Add that text (please, no screen shots) description of every setting on the remote to each `uint8_t state[] = {...};` you capture. I also suggest you keep a copy of the `uint16_t rawData[] = {...};` lines as well until we are sure everything the `state[]` lines are perfect. The `rawData` lines can be used by the library to faithfully reproduce the _real_ message you got. The `state[]` lines are higher level translation.
+Add that text (please, no screen shots) description of every setting on the remote to each `uint8_t state[] = {...};` _or_ `uint64_t data = 0x...;` you capture. I also suggest you keep a copy of the `uint16_t rawData[] = {...};` lines as well until we are sure everything the `state[]`/`data` lines are perfect. The `rawData` lines can be used by the library to faithfully reproduce the _real_ message you got. The `state[]`/`data` lines are higher level translation.
 
 Unlike _simple_ IR remotes (think, TVs & Stereos etc.) Air Conditioners tend to not have discrete IR commands. e.g. There is no repeatable/re-playable standard "Volume Up" code like a TV has. Almost all of the time, it sends every setting on the remote in one message. You will be spending some time later to try to work out what parts of the message mean what.
 
 ## Create a spreadsheet
 It may seem like too much work at first, but you will wish you had done it soon if you don't do it early.
-Start organising the data in a spreadsheet. Typically breaking down & storing the description of what the message is about, or what the user action was (e.g. Set the temp to 22C), and the `state[]` code associated with it.
-It's often helpful to break up each `state[]` code into each byte (That's two Hexadecimal characters per byte e.g. `0x4F` is one byte) per cell. You will want to label the columns of bytes starting with the first byte column as `0`, then next `1` etc) This will help when referencing the data later. e.g. In _C++_, the first byte of the `state[]` array is `state[0]`.
+Start organising the data in a spreadsheet. Typically breaking down & storing the description of what the message is about, or what the user action was (e.g. Set the temp to 22C), and the `state[]`\`data` code associated with it.
+It's often helpful to break up each `state[]`\`data` code into each byte (That's two Hexadecimal characters per byte e.g. `0x4F` is one byte) per cell. You will want to label the columns of bytes starting with the first byte column as `0`, then next `1` etc) This will help when referencing the data later. e.g. In _C++_, the first byte of the `state[]` array is `state[0]`.
 
 Most AirCon config settings tends to be sole confined to a single byte, or half of the byte (called a _Nibble_). Doing the above will help make any setting changes stand out. You will want this for later.
 
