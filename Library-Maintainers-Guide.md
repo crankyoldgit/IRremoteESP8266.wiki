@@ -58,6 +58,7 @@ The example code has no unit tests.
 To run the tests yourself, try the following:
 ```
 $ cd test
+$ make install-googletest  # Only ever needs to be run once.
 $ make run_tests
 ```
 
