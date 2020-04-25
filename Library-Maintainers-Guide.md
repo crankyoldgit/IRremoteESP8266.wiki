@@ -56,9 +56,70 @@ The Unit Tests & Test Coverage are not perfect as we can not emulate hardware sp
 The example code has no unit tests.
 
 To run the tests yourself, try the following:
+```shell
+$ cd test
+$ make install-googletest  # Only ever needs to be run/installed once.
+$ make run_tests
+```
+
+## Before you create a Pull Request
+### Pre-commit checklist
+This library uses [Travis](https://travis-ci.org/) to ensure **all** the tests & code style checks pass before allowing a commit/merge to the library. i.e. You might as well run them by hand before you commit your final code. There is no escaping these checks.
+The full battery of checks performed can be found in the library's [.travis.yaml](../../blob/master/.travis.yml) file.
+However, the _Lazy Developer's guide_ is as follows.
+#### Have you never run any of the library's tests before?
+  1. Install the appropriate tools. This only needs to be done once. e.g.
+```shell
+$ # This all assumes you've got a linux machine with typical dev tools installed. e.g. gcc, g++, python, make, etc.
+$ sudo apt-get install pylint3  # Install the Python Linter
+$ sudo pip install platformio  # PlatformIO is like the Arduino IDE. It will build/compile the code.
+$ pio update  # Ensure PlatformIO is to date.
+$ wget https://raw.githubusercontent.com/google/styleguide/gh-pages/cpplint/cpplint.py  # Get the latest C++ linter.
+$ cd git/IRremoteESP8266/test
+$ make install-googletest
+```
+#### Did you change a file under the [examples](../../blob/master/examples/) directory?
+  1. Ensure that the example code **still** compiles without any errors or warnings.
+  1. Run the C++ linter from the top directory of the library. Fix any issues it finds.
+     e.g.
+```shell
+$ cd git/IRremoteESP8266
+$ cpplint --extensions=c,cc,cpp,ino,h --headers=h,hpp --count=total --verbose=2 {src,src/locale,test,tools}/*.{h,c,cc,cpp,hpp,ino} examples/*/*.{h,c,cc,cpp,hpp,ino}
+```
+   or
+```shell
+$ cd git/IRremoteESP8266
+$ wget https://raw.githubusercontent.com/google/styleguide/gh-pages/cpplint/cpplint.py
+$ python ./cpplint.py --extensions=c,cc,cpp,ino --headers=h,hpp {src,src/locale,test,tools}/*.{h,c,cc,cpp,hpp,ino} examples/*/*.{h,c,cc,cpp,hpp,ino}
+```
+#### Did you change a file ending in `*.h` or `*.cpp` that was **not** under the [examples](../../blob/master/examples/) directory?
+  1. Run the C++ linter from the top directory of the library. Fix any issues it finds. (See above for examples)
+  1. Run all the _Unit Tests_ in the [test](../../blob/master/test/) directory. e.g.
+```shell
+$ cd test
+$ make install-googletest  # Only ever needs to be run/installed once.
+$ make run_tests
+```
+#### Did you change anything under the [tools](../../blob/master/tools/) directory?
+  1. Make sure the program you edited still compiles/works as expected.
+  1. Run the C++ linter (See above)
+  1. Run the "tools" tests. i.e.
+```shell
+$ cd tools
+$ make run_tests
+```
+#### Did you change a file ending in `*.py`?
+  1. You need to run the python linter. e.g.
+```shell
+$ sudo apt-get install pylint3  # Note: Only needs to be installed/run once.
+$ cd git/IRremoteESP8266
+$ pylint3 -d F0001 {src,test,tools}/*.py
+```
+#### Have you added a new `ir_*.cpp` etc file?
 ```
 $ cd test
-$ make install-googletest  # Only ever needs to be run once.
+$ make run_tests
+$ cd ../tools
 $ make run_tests
 ```
 
