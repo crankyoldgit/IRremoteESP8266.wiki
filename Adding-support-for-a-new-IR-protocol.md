@@ -68,7 +68,7 @@ Add `const uint16_t kTestExampleBits = NN;` where NN is the line the auto analys
 
 Search for `kLastDecodeType`. You will need to add your protocol name here to register it.
 e.g.
-```
+```c++
   DAIKIN152,  // 70
   MITSUBISHI136,
   // Add new entries before this one, and update it to point to the last entry.
@@ -76,7 +76,7 @@ e.g.
 };
 ```
 becomes
-```
+```c++
   DAIKIN152,  // 70
   MITSUBISHI136,
   TESTEXAMPLE,
@@ -88,24 +88,32 @@ Keep the protocol name here UPPERCASE.
 
 ### Enabling the `sendTestExample()` code.
 Add the `#define SEND_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/src/IRremoteESP8266.h) in the appropriate place.
+## Add the string name of your new protocol.
+### Edit [locale/defaults.h](../blob/master/src/locale/defaults.h)
+Add the text string name of the protocol.
+In the appropriate alphabetical place add:
+```c++
+#ifndef D_STR_TESTEXAMPLE
+#define D_STR_TESTEXAMPLE "TESTEXAMPLE"
+#endif  // D_STR_TESTEXAMPLE
+```
+e.g.
+https://github.com/crankyoldgit/IRremoteESP8266/blob/f4ed9bc9dff38ce3813f93c2a371e6034bb8e3a9/src/locale/defaults.h#L454-L456
+
+### Edit [IRtext.cpp](../blob/master/src/IRtext.cpp)
+Add the your new protocol string to the list of protocol names (`kAllProtocolNamesStr`).
+You need to keep this list in the same order as the decode protocol numbers.
+i.e. Add to the bottom of the list.
+```c++
+    D_STR_AIRWELL "\x0"
+    D_STR_TESTEXAMPLE "\x0"
+    // New protocol strings should be added just above this line.
+    "\x0";  // This string requires double null termination.
+```
+e.g.
+https://github.com/crankyoldgit/IRremoteESP8266/blob/f4ed9bc9dff38ce3813f93c2a371e6034bb8e3a9/src/IRtext.cpp#L249-L251
 
 ## Edit [IRutils.cpp](../blob/master/src/IRutils.cpp)
-
-### Update the `strToDecodeType()` function.
-
-In the appropriate alphabetical place add:
-```
-  else if (!strcasecmp(str, "TESTEXAMPLE"))
-    return decode_type_t::TESTEXAMPLE;
-```
-
-### Update the `typeToString()` function.
-In the appropriate alphabetical place add:
-```
-    case TESTEXAMPLE:
-      result = F("TESTEXAMPLE");
-      break;
-```
 ### Update the `hasACState()` function.
 You need to do this step **if and only if** the protocol you are adding uses the `results->state[]` method of storing the protocol message. e.g. When you message is >= 64 bits. If not, you can safely skip this step.
 
@@ -118,7 +126,7 @@ This just lets the library know to use `results->state[]` rather than `results->
 ### Adding a proto for the send function.
 Add the following in the appropriate/obvious place;
 for `=< 64` bit protocols:
-```
+```c++
 #if SEND_TESTEXAMPLE
   void sendTestExample(const uint64_t data, const uint16_t nbits = kTestExampleBits,
                        const uint16_t repeat = kNoRepeat);
@@ -126,7 +134,7 @@ for `=< 64` bit protocols:
 ```
 
 for `> 64` bit protocols:
-```
+```c++
 #if SEND_TESTEXAMPLE
   void sendTestExample(const unsigned char data[],
                        const uint16_t nbytes = kTestExampleStateLength,
@@ -146,7 +154,7 @@ Add to the _uint64_t data_ version of the `IRsend::send()` function.
 i.e. `bool IRsend::send(const decode_type_t type, const uint64_t data, const uint16_t nbits, const uint16_t repeat)`
 
 The following:
-```
+```c++
 #if SEND_TESTEXAMPLE
     case TESTEXAMPLE:
       sendTestExample(data, nbits, min_repeat);
@@ -159,7 +167,7 @@ Add to the _uint8_t state[]_ version of the `IRsend::send()` function.
 i.e. `bool IRsend::send(const decode_type_t type, const unsigned char *state, const uint16_t nbytes)`
 
 The following:
-```
+```c++
 #if SEND_TESTEXAMPLE
     case TESTEXAMPLE:
       sendTestExample(state, nbytes);
@@ -172,16 +180,16 @@ The following:
 #### Update `PROTOCOLS`
 Append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
 e.g.
-```
+```make
     ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o
 ```
 becomes
-```
+```make
     ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o ir_TestExample.o
 ```
 #### Add an entry for `ir_TestExample.o`
 Append to the end of the file:
-```
+```make
 ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
 ```
@@ -197,7 +205,7 @@ Copy [test/ir_Inax_test.cpp](../blob/master/test/ir_Inax_test.cpp) to `test/ir_T
 
 #### Add it to [test/Makefile](../blob/master/test/Makefile)
 Append to the end of the file:
-```
+```make
 ir_TestExample_test.o : ir_TestExample_test.cpp $(COMMON_TEST_DEPS) $(GTEST_HEADERS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c ir_TestExample_test.cpp
 
@@ -208,11 +216,11 @@ ir_TestExample_test : $(COMMON_OBJ) ir_TestExample_test.o
 
 Find the line(s)/section starting with `TESTS = ` and append `ir_TestExample_test` to it.
 e.g.:
-```
+```make
 	ir_Inax_test ir_Neoclima_test ir_Amcor_test
 ```
 becomes
-```
+```make
 	ir_Inax_test ir_Neoclima_test ir_Amcor_test ir_TestExample_test
 ```
 ### Run the tests.
@@ -230,7 +238,7 @@ Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/
 
 ### Adding a proto for the decode function.
 Add the following in the appropriate/obvious place in the `private:` section of `class IRrecv`:
-```
+```c++
 #if DECODE_TESTEXAMPLE
   bool decodeTestExample(decode_results *results, const uint16_t nbits = kTestExampleBits,
                          const bool strict = true);
@@ -242,11 +250,11 @@ Add the following in the appropriate/obvious place in the `private:` section of 
 ### Updating `IRrecv::decode`.
 You need to add your new `decodeTestExample()` function to the main `IRrecv::decode()` function.
 Search for this line:
-```
+```c++
 // Typically new protocols are added above this line.
 ```
 and add in your decoder so it looks like:
-```
+```c++
 #if DECODE_TESTEXAMPLE
   DPRINTLN("Attempting TestExample decode");
   if (decodeTestExample(results)) return true;
@@ -263,16 +271,16 @@ Unlike with sending, this step is **mandatory** when adding receiving as it will
 ### Update `PROTOCOLS`
 If you didn't add it earlier, append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
 e.g.
-```
+```make
     ir_Trotec.o ir_Neoclima.o ir_Amcor.o
 ```
 becomes
-```
+```make
     ir_Trotec.o ir_Neoclima.o ir_Amcor.o ir_TestExample.o
 ```
 ### Add an entry for `ir_TestExample.o`
 If you didn't add it earlier, append to the end of the file:
-```
+```make
 ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
 ```
