@@ -240,10 +240,14 @@ Add `#define DECODE_TESTEXAMPLE true` to [src/IRremoteESP8266.h](../blob/master/
 Add the following in the appropriate/obvious place in the `private:` section of `class IRrecv`:
 ```c++
 #if DECODE_TESTEXAMPLE
-  bool decodeTestExample(decode_results *results, const uint16_t nbits = kTestExampleBits,
+  bool decodeTestExample(decode_results *results,
+                         uint16_t offset = kStartOffset,
+                         const uint16_t nbits = kTestExampleBits,
                          const bool strict = true);
+uint16_t offset = kStartOffset,
 #endif  // DECODE_TESTEXAMPLE
 ```
+e.g. https://github.com/crankyoldgit/IRremoteESP8266/blob/f4ed9bc9dff38ce3813f93c2a371e6034bb8e3a9/src/IRrecv.h#L591-L595
 
 ## Edit [src/IRrecv.cpp](../blob/master/src/IRrecv.cpp)
 
