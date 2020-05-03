@@ -244,7 +244,6 @@ Add the following in the appropriate/obvious place in the `private:` section of 
                          uint16_t offset = kStartOffset,
                          const uint16_t nbits = kTestExampleBits,
                          const bool strict = true);
-uint16_t offset = kStartOffset,
 #endif  // DECODE_TESTEXAMPLE
 ```
 e.g. https://github.com/crankyoldgit/IRremoteESP8266/blob/f4ed9bc9dff38ce3813f93c2a371e6034bb8e3a9/src/IRrecv.h#L591-L595
