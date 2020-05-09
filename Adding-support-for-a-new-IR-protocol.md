@@ -175,54 +175,14 @@ The following:
 #endif  // SEND_TESTEXAMPLE
 ```
 
-### Edit [test/Makefile](../blob/master/test/Makefile)
-
-#### Update `PROTOCOLS`
-Append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
-e.g.
-```make
-    ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o
-```
-becomes
-```make
-    ir_Trotec.o ir_MitsubishiHeavy.o ir_Goodweather.o ir_Inax.o ir_TestExample.o
-```
-#### Add an entry for `ir_TestExample.o`
-Append to the end of the file:
-```make
-ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
-```
 ***
 ## _**Congratulations!**_ If everything went well you should now be able to compile and send using the `IRsend::sendTestExample()` procedure.
 ***
 ## Optional **_advanced_** stuff
-### Update [tools/Makefile](../blob/master/tools/Makefile)
-The exact same steps again as per [edit test/Makefile](#edit-testmakefile)
 ### Unit tests
 #### Create `test/ir_TestExample_test.cpp`
 Copy [test/ir_Inax_test.cpp](../blob/master/test/ir_Inax_test.cpp) to `test/ir_TestExample_test.cpp` and modify as needed to suit your new protocol. Remove any decoding sections if you haven't implemented that yet.
 
-#### Add it to [test/Makefile](../blob/master/test/Makefile)
-Append to the end of the file:
-```make
-ir_TestExample_test.o : ir_TestExample_test.cpp $(COMMON_TEST_DEPS) $(GTEST_HEADERS)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c ir_TestExample_test.cpp
-
-ir_TestExample_test : $(COMMON_OBJ) ir_TestExample_test.o
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -lpthread $^ -o $@
-```
-#### Update `TESTS`
-
-Find the line(s)/section starting with `TESTS = ` and append `ir_TestExample_test` to it.
-e.g.:
-```make
-	ir_Inax_test ir_Neoclima_test ir_Amcor_test
-```
-becomes
-```make
-	ir_Inax_test ir_Neoclima_test ir_Amcor_test ir_TestExample_test
-```
 ### Run the tests.
 See the [guide entry](Library-Maintainers-Guide#unit-tests) for that.
 
@@ -263,29 +223,6 @@ and add in your decoder so it looks like:
   if (decodeTestExample(results)) return true;
 #endif  // DECODE_TESTEXAMPLE
   // Typically new protocols are added above this line.
-```
-
-## Edit [test/Makefile](../blob/master/test/Makefile)
-If you haven't already do this, the exact same steps again as per [edit test/Makefile](#edit-testmakefile)
-
-## Edit [tools/Makefile](../blob/master/tools/Makefile)
-Unlike with sending, this step is **mandatory** when adding receiving as it will break the automated tests.
-
-### Update `PROTOCOLS`
-If you didn't add it earlier, append `ir_TestExample.o` to the end of the `PROTOCOLS =` stanza.
-e.g.
-```make
-    ir_Trotec.o ir_Neoclima.o ir_Amcor.o
-```
-becomes
-```make
-    ir_Trotec.o ir_Neoclima.o ir_Amcor.o ir_TestExample.o
-```
-### Add an entry for `ir_TestExample.o`
-If you didn't add it earlier, append to the end of the file:
-```make
-ir_TestExample.o : $(USER_DIR)/ir_TestExample.cpp $(COMMON_DEPS)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(INCLUDES) -c $(USER_DIR)/ir_TestExample.cpp
 ```
 
 ## Edit [IRutils.cpp](../blob/master/src/IRutils.cpp)
