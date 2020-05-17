@@ -1,5 +1,5 @@
 This is a quick guide of most of the steps required to add a new simple protocol to the library.
-This guide makes the assumption that the protocol is NOT larger than 64 bits.
+This guide makes the assumption that the protocol is NOT larger than 64 bits. However, it can apply for protocols with >64 bits.
 
 ***
 
