@@ -36,8 +36,8 @@ Unlike _simple_ IR remotes (think, TVs & Stereos etc.) Air Conditioners tend to 
 
 ## Create a spreadsheet
 It may seem like too much work at first, but you will wish you had done it soon if you don't do it early.
-Start organising the data in a spreadsheet. Typically breaking down & storing the description of what the message is about, or what the user action was (e.g. Set the temp to 22C), and the `state[]`\`data` code associated with it.
-It's often helpful to break up each `state[]`\`data` code into each byte (That's two Hexadecimal characters per byte e.g. `0x4F` is one byte) per cell. You will want to label the columns of bytes starting with the first byte column as `0`, then next `1` etc) This will help when referencing the data later. e.g. In _C++_, the first byte of the `state[]` array is `state[0]`.
+Start organising the data in a spreadsheet. Typically breaking down & storing the description of what the message is about, or what the user action was (e.g. Set the temp to 22C), and the `state[]`/`data` code associated with it.
+It's often helpful to break up each `state[]`/`data` code into each byte (That's two Hexadecimal characters per byte e.g. `0x4F` is one byte) per cell. You will want to label the columns of bytes starting with the first byte column as `0`, then next `1` etc) This will help when referencing the data later. e.g. In _C++_, the first byte of the `state[]` array is `state[0]`.
 
 Most AirCon config settings tends to be sole confined to a single byte, or half of the byte (called a _Nibble_). Doing the above will help make any setting changes stand out. You will want this for later.
 
