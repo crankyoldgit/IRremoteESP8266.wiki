@@ -37,10 +37,12 @@ e.g. `uint16_t` instead of `unsigned int` etc.
 * You only need a single review approval before merging.
 * As a reviewer, try to offer constructive advice and if it is trivial, make the change required in the PR if you can.
 * Be kind to first-time or novice contributors, but don't compromise the library to accommodate them obviously.
-* Emergency non-reviewed commits & PRs are fine. Use your common sense. i.e. A trivial change that fixes a bug. Typos etc. 
+* Emergency non-reviewed commits & PRs are fine. Use your common sense. i.e. A trivial change that fixes a bug. Typos etc.
+
+TL;DR: _"What the job of a code reviewer entails is someone to check if the code looks sane, would be similar to how they would implement it, check for any obvious boo-boos, offer advice, and offer constructive criticism. A code review(er) is not responsible for making sure there are no bugs, or anything. They are never to blame if something goes wrong. All responsibility is with the code author basically. Not you. So there is little pressure."_ [Quote ref](https://github.com/crankyoldgit/IRremoteESP8266/issues/115)
 
 ## Unit Tests
-The [Unit Tests](https://en.wikipedia.org/wiki/Unit_testing) which are under the [test/](https://github.com/markszabo/IRremoteESP8266/tree/master/test) & [tools/](https://github.com/markszabo/IRremoteESP8266/tree/master/tools) directories are for a Unix machine, **not** the micro-controller (ESP8266). e.g. For [Travis](https://travis-ci.org/) & the developer's workstation.
+The [Unit Tests](https://en.wikipedia.org/wiki/Unit_testing) which are under the [test/](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/test) & [tools/](https://github.com/markszabo/IRremoteESP8266/tree/master/tools) directories are for a Unix machine, **not** the micro-controller (ESP8266). e.g. For [Travis](https://travis-ci.org/) & the developer's workstation.
 
 All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
 e.g. uint16_t etc.
