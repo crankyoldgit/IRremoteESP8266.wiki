@@ -132,6 +132,7 @@ $ make run_tests
    git fetch origin
    git checkout master
    git reset --hard origin/master
+   git clean -f -d
    ```
 1. Update/Re-generate the Doxygen API documentation pages.
     1. Install [doxygen](https://www.doxygen.nl/index.html) if you haven't already.
@@ -179,11 +180,12 @@ $ make run_tests
 1. Publish the documentation (e.g. API docs) to Github Pages.
    - Perform the following commands:
       ```shell
-      $ git fetch
-      $ git checkout gh-pages
-      $ git reset --hard origin/gh-pages
-      $ git merge -s subtree origin/master
-      $ git push
+      git fetch
+      git checkout gh-pages
+      git reset --hard origin/gh-pages
+      git clean -f -d
+      git merge -s subtree origin/master
+      git push
       ```
    - The documentation should now be live at: https://crankyoldgit.github.io/IRremoteESP8266/
    - API documentation: https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/
