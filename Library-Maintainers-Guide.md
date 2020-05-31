@@ -174,10 +174,10 @@ $ make run_tests
 1. Publish the documentation (e.g. API docs) to Github Pages.
    - Perform the following commands:
       ```shell
-      $ git fetch; git checkout master; git pull
+      $ git fetch
       $ git checkout gh-pages
-      $ git pull
-      $ git merge -s subtree master
+      $ git reset --hard origin/gh-pages
+      $ git merge -s subtree origin/master
       $ git push
       ```
    - The documentation should now be live at: https://crankyoldgit.github.io/IRremoteESP8266/
