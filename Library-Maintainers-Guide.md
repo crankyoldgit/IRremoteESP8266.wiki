@@ -127,7 +127,12 @@ $ make run_tests
 
 ## New version release checklist
 1. Make sure your _master_ branch is up-to-date.
-    - i.e. `git fetch; git checkout master; git pull`
+   - **Warning:** The following will cause any local changes to be lost.
+   ```shell
+   git fetch origin
+   git checkout master
+   git reset --hard origin/master
+   ```
 1. Update/Re-generate the Doxygen API documentation pages.
     1. Install [doxygen](https://www.doxygen.nl/index.html) if you haven't already.
     1. In the root of the project, run the command `doxygen`
