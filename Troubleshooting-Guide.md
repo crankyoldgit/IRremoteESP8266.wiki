@@ -45,7 +45,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 ### Basic
 1. Find out and check what make & model of IR receiver module you have. Unlike IR LEDs, they are typically frequency specific. 38kHz ones are the common ones. However, a lot of devices and protocols use different frequencies. e.g. 36kHz, 40Khz, etc. It is possible the problem you are experiencing is a frequency mismatch.
 1. Double check you have the pin outs of the module wired correctly. While most modules look the same, there are different variants. Some swap the position of the _Vs_ and _GND_ pins. e.g. TSOP44.. & TSOP48.. vs. TSOP22.. & TSOP24..
-1. Check you are supplying the correct voltage to the IR receiver module. Also check what voltage it is sending on it's output pin. Remember that ESP8266s only work at 3.3V & 5V levels, and ESP32s only work with 3.3V. Anything more might fry your GPIO pin/ESP module.
+1. Check you are supplying the correct voltage to the IR receiver module. Also check what voltage it is sending on it's output pin. Remember that ESP8266s only work at 3.3V & 5V levels, and ESP32s only work with 3.3V. Anything more might fry your GPIO pin/ESP module. Some IR receiver modules only work with a `Vcc` of 5V. Thus they may work fine on a Ardunio Uno board, but not on the ESP, unless you power them from the `Vcc` pin, not from a GPIO, or the `3V3` pin.
 1. Are you sure the remote control unit is sending properly?
    * Replace/Check the batteries.
    * Use a digital camera to check the IR LED in the remote is illuminating.
