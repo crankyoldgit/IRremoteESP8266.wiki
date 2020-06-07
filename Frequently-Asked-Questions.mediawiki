@@ -267,3 +267,7 @@ No. It only supports a single IR signal source in order to reduce IRAM/ICACHE_FL
 IRAM is a very limited resource on the ESP8266. It is used by [https://en.wikipedia.org/wiki/Interrupt Interrupt] routines, which the IR receiving routines are.
 
 You can however, connect multiple hardware IR demodulator units together in a circuit, and use them via a single input GPIO on your ESP, and it will typically work. However, you will not be able tell which IR demodulator received the signal.
+
+==Help, I'm getting very inconsistent results when capturing an IR message using a VS1838b IR demodulator!==
+Please have a read of this [https://www.analysir.com/blog/2014/12/08/infrared-receiver-showdown-tsop34438-vs-vs1838b-winner-revealed/ article] and [https://github.com/crankyoldgit/IRremoteESP8266/issues/1173 Issue#1173].
+It appears that the VS1838B is very cheap, and you get exactly what you pay for sometimes. In ideal conditions, you'll get good results, add sunlight/heat etc and it apparently offers poor perforce. We have had similar reports from our users. In short, buy a better hardware IR demodulation device, and your results should improve. If you can't afford the few extra cents, try some of the suggestions offered in [https://github.com/crankyoldgit/IRremoteESP8266/issues/1173 Issue#1173].
