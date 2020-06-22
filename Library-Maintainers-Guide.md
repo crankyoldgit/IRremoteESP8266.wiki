@@ -142,6 +142,7 @@ $ make run_tests
         - If there are errors or warnings, fix/address them (in the normal PR manor) before proceeding.
     1. Perform the following commands:
        ```shell
+       $ git add docs/doxygen/html
        $ git commit -a -m "Regenerate Doxygen documentation"
        $ git push
        ```
