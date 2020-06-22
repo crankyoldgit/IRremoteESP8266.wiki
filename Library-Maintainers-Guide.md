@@ -144,7 +144,6 @@ $ make run_tests
        ```shell
        $ git add docs/doxygen/html
        $ git commit -a -m "Regenerate Doxygen documentation"
-       $ git push
        ```
 1. Change the library version in the code:
     1. Update `_IRREMOTEESP8266_VERSION_` in `src/IRremoteESP8266.h` to the new version number.
