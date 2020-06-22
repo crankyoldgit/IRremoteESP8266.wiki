@@ -134,6 +134,7 @@ $ make run_tests
    git reset --hard origin/master
    git clean -f -d
    ```
+1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
 1. Update/Re-generate the Doxygen API documentation pages.
     1. Install [doxygen](https://www.doxygen.nl/index.html) if you haven't already.
     1. In the root of the project, run the command `doxygen`
@@ -144,7 +145,6 @@ $ make run_tests
        $ git commit -a -m "Regenerate Doxygen documentation"
        $ git push
        ```
-1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
 1. Change the library version in the code:
     1. Update `_IRREMOTEESP8266_VERSION_` in `src/IRremoteESP8266.h` to the new version number.
     1. Update `version` in `library.json` & `version=` in `library.properties` accordingly.
