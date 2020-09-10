@@ -124,6 +124,8 @@ $ make run_tests
 $ cd ../tools
 $ make run_tests
 ```
+## Merging your Pull Request
+To reduce useless noise in the commit log, please use [Squash and Merge](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-request-merges#squash-and-merge-your-pull-request-commits) option to reduce your PR into a single commit before it is merged into the main code branch.
 
 ## New version release checklist
 1. Make sure your _master_ branch is up-to-date.
