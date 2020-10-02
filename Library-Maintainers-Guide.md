@@ -144,8 +144,8 @@ To reduce useless noise in the commit log, please use [Squash and Merge](https:/
         - If there are errors or warnings, fix/address them (in the normal PR manor) before proceeding.
     1. Perform the following commands:
        ```shell
-       $ git add docs/doxygen/html
-       $ git commit -a -m "Regenerate Doxygen documentation"
+       git add docs/doxygen/html
+       git commit -a -m "Regenerate Doxygen documentation"
        ```
 1. Change the library version in the code:
     1. Update `_IRREMOTEESP8266_VERSION_` in `src/IRremoteESP8266.h` to the new version number.
