@@ -23,7 +23,7 @@ There are a number of automated checks that will not forgive incorrect or messy 
 
 If it is, or the protocol is larger than 64 bits you will probably want to follow [these steps](Adding-support-for-a-new-AC-protocol) after doing these steps.
 
-## Obtain the make & model number of the controlled device **AND** the IR remote.
+## Obtain the make & model number of the controlled device **AND** the _original_ IR remote.
 
 We will need that information later. Do some research to see if you can find any/all of the following:
   * The operation manual.
@@ -31,15 +31,18 @@ We will need that information later. Do some research to see if you can find any
   * Links to any other implementations and projects that support your device and/or protocol.
   * Photos of the remote control etc.
 
+Please only submit data collected from the original IR remote. Not a clone/generic/app/learning I remote etc.
+See the [FAQ](https://github.com/crankyoldgit/IRremoteESP8266/wiki/Frequently-Asked-Questions#I_want_to_support_a_new_device_but_all_I_have_is_an_allinone_learning_or_appdriven_IR_remote_device_for_sending_messages) on this topic as to why. Generally, data from a third-party remote will not be accepted.
+
 For the purposes of this document, I'm going to assume the Device/Protocol is called "**_TestExample_**".
 
 ***
 
 # Obtaining the data.
 
-## Capture some "Raw" IR messages from the remote.
+## Capture some "Raw" IR messages from the _original_ remote.
 
-Use the circuit and program (IRrecvDumpV2) described above to capture a few simple messages from the remote.
+Use the circuit and program (IRrecvDumpV2) described above to capture a few simple messages from the _original_ remote. No third-party remotes please.
   * Include the entire text of the output of the IRrecvDumpV2 program for the given messages. e.g. Including the timestamp, library version, and most importantly, the `uint16_t rawData[] = {...};` line.
 
 ## Use the [auto_analyse_raw_data.py](../blob/master/tools/auto_analyse_raw_data.py) program.
