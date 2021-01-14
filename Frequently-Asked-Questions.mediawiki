@@ -283,3 +283,7 @@ Generally we only add new protocols when the details are collected from an Origi
 </ol>
 Note that some Brands use another Brand's protocol. A/C's are often re-badged by other manufacturers. <b>Midea</b> has it's own protocol, but some of the devices it sells are controlled by the <b>Coolix</b> protocol. Many consumer electronic devices use the <b>NEC</b> protocol, but are not made by <b>NEC</b>. etc etc.
 If you find a device that is controlled by a Protocol, and it isn't in the [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/SupportedProtocols.md list of supported devices], please [https://github.com/crankyoldgit/IRremoteESP8266/issues/new create an issue] to tell us the details, so we can add it.
+
+==This library doesn't work with my Arduino Uno/Leonardo/Nano/Micro/Mega/Duo/Zero/etc. Can you fix that?==
+No. Per the README.md on the main page, this library is specifically designed for the ESP chip range. You're welcome to try to port it to those boards, but they have smaller memory, slower CPUs, and different features. Some of the sending routines should be trivial to port to the other libraries that are small enough to fit on those boards. e.g. https://github.com/Arduino-IRremote/Arduino-IRremote
+
