@@ -12,7 +12,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Check what [version](../../blob/master/library.json) of the library you are using. Update &/or try using the latest _master_ release of the library. There have been bugs over time. Your issue might already have been fixed.
 1. Check you are using the correct sized variables & values. Unlike your PC/Linux box, integers (int) on this platform are 16bit, longs are only 32bit. If you need more than 32 bits, you need 'long long's which are 64 bit. If you are using a constant in your code append a 'L' for longs or 'LL' for long longs.
 1. Check that you are using _unsigned_ values. Most codes used by the send routines are 'unsigned long's (uint32_t). Some arduino routines do not play nice with unsigned longs or unsigned long longs. e.g. toInt() only handles 'long's, not 'unsigned long' values. e.g. Use strtoul() instead. This is a common mistake made even by advanced users. Same goes for constants; Use a suffix of 'UL' or 'ULL' for those values.
-1. Check you are using the correct Baud rate on your serial terminal/monitor. _i.e. Most of the [examples](../../tree/master/examples) use 115200/8-N-1. If you don't use the same Baud as the code is sending you may get no output or garbage output._
+1. Check you are using the correct Baud rate on your serial terminal/monitor. _i.e. Most of the [examples](../tree/master/examples) use 115200/8-N-1. If you don't use the same Baud as the code is sending you may get no output or garbage output._
 
 ## Sending an IR signal
 ### Basic
@@ -60,7 +60,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 
 ### Problems decoding
 1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [kRawBuf](../../blob/master/src/IRrecv.h#L25) in [src/IRrecv.h](../../blob/master/src/IRrecv.h). Try upping it to 512 or larger. See also [bufsize](../../blob/master/src/IRrecv.h#L115-L124) in the `IRrecv` class initialisation.
-1. The library [example code](../../tree/master/examples) doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
+1. The library [example code](../tree/master/examples) doesn't handle quickly repeating IR codes well. If it detects a code is finished, it will stop listening until it is re-armed. The time it takes to decode & print out over serial what it saw, and re-enable receiving it can often re-arm in the middle of a subsequent code. Some protocols require multiple codes sent together. e.g. Sony & Sherwood. It's possible these situations can confuse the decoder, or you might miss part or all of a subsequent remote code in some situations.
 1. Trust the `rawData` more than anything else.
 1. When it detects it as `UNKNOWN`, the NN-bit code value reported is useless for sending purposes. In fact, it's pretty poor as a unique value for decoding too. In short, don't rely on it for anything.
 1. We don't have decoders for some protocols. Some that we do have are not enabled by default. Check the code to see what's available and enabled by default.
@@ -69,7 +69,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 Okay. You've tried all the basic stuff above, and it still doesn't work. Sounds like it's a legitimate issue. You've probably hit a bug or have an oddball case. Here are some of the things you can do to save you time in getting a useful response from us. Please please log an issue, so we can fix it for you and for other people.
 1. More data & info == more better. The more information we have from you, the better and faster we can help you.
 1. Tell us which [version/revision](../../blob/master/library.json) of the library you are using, and when you last updated it etc. Are you using an up-to-date _master_ clone? This helps us identify what might have been a known issue and/or if it has already been fixed.
-1. Try using the [example code](../../tree/master/examples) wherever possible. It helps us know what we are dealing with.
+1. Try using the [example code](../tree/master/examples) wherever possible. It helps us know what we are dealing with.
 1. Simplify your code if possible. Try to reduce your code to the smallest subset that still causes the issue. That will save us time trying to sift through your code to find what might be wrong or be a bug etc.
 1. Post your _reduced_ code somewhere for us to look at. We are not mind readers. We work best when we can see what's going wrong. _"In Code We Trust."_, everything else is hearsay. Posting the code in the issue is fine. Git gist, pastebin, or git repo etc are all fine too. Bonus points if the formatting is correct.
 1. Give us a copy of your circuit diagram or point us to what one you are using. This is library is a hardware and software combination. We need both halves to be able to help iron out any issues that you are having.
