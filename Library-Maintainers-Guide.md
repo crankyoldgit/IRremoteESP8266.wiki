@@ -139,7 +139,11 @@ To reduce useless noise in the commit log, please use [Squash and Merge](https:/
 1. `git checkout -b vXX.YY.ZZ` Where vXX.YY.ZZ is the new version string. e.g. _v2.3.2_
 1. Update/Re-generate the Doxygen API documentation pages.
     1. Install [doxygen](https://www.doxygen.nl/index.html) if you haven't already.
-    1. In the root of the project, run the command `doxygen`
+    1. In the root of the project, run the commands:
+        ```shell
+        rm -rf docs/doxygen/html
+        doxygen
+        ```
         - If there is no output from the command, all went well! Huzzah.
         - If there are errors or warnings, fix/address them (in the normal PR manor) before proceeding.
     1. Perform the following commands:
