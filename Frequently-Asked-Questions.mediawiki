@@ -298,3 +298,9 @@ If however, you think your A/C does support a generic option, and the [https://c
 
 If you <i>need</i> finer, better, or more complete control of your A/C, you need to use your brand's individual class instead of the generic [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRac.html IRac] interface. e.g. [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRSamsungAc.html Samsung]. These individual classes provide all the support the library currently has for the device in question.
 
+==What libraries are known to be incompatible with this library?==
+<ul>
+  <li>[https://github.com/esp8266/Arduino/tree/master/libraries/Ticker Ticker] [ESP8266]<br>
+      The [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRrecv.html#a3bb1bcc1c1a3184294dd35c8f6f758b1 <code>IRrecv</code>] & <code>Ticker</code> classes both use the same single hardware timer on the ESP8266. Thus, both can't be enabled at the same time. Sending IR messages is fine however.<br>
+      The ESP32 has 4 hardware timers, hence this isn't a problem on that platform.</li>
+</ul>
