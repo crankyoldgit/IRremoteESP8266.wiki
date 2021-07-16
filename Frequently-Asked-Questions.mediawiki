@@ -302,5 +302,6 @@ If you <i>need</i> finer, better, or more complete control of your A/C, you need
 <ul>
   <li>[https://github.com/esp8266/Arduino/tree/master/libraries/Ticker Ticker] [ESP8266]<br>
       The [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRrecv.html#a3bb1bcc1c1a3184294dd35c8f6f758b1 <code>IRrecv</code>] & <code>Ticker</code> classes both use the same single hardware timer on the ESP8266. Thus, both can't be enabled at the same time. Sending IR messages is fine however.<br>
-      The ESP32 has 4 hardware timers, hence this isn't a problem on that platform.</li>
+      The ESP32 has 4 hardware timers, hence this isn't a problem on that platform.<br>
+      See [https://github.com/crankyoldgit/IRremoteESP8266/issues/1533 Issue #1533].</li>
 </ul>
