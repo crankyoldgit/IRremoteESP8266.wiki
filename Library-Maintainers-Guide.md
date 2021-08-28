@@ -2,7 +2,7 @@
 
 ## Writing code
 ### Code Lint and Style
-All of the code in this library (including examples and tools) tries to comply with various style guides. We also have a automated zero-tolerance for lint errors. All commits are subjected to automated style guide & lint checks as part of the Travis checks. You should run these checks prior to committing or sending a PR etc.
+All of the code in this library (including examples and tools) tries to comply with various style guides. We also have a automated zero-tolerance for lint errors. All commits are subjected to automated style guide & lint checks as part of the checks. You should run these checks prior to committing or sending a PR etc.
 
 #### General
 * Spaces, not tabs. Indents with two spaces.
@@ -16,20 +16,20 @@ All of the code in this library (including examples and tools) tries to comply w
 #### C++
 * Style guide: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 * Linter: [cpplint](https://github.com/cpplint/cpplint)
-* Checks enforced for: [*.{h,c,cc,cpp,hpp,ino}](https://github.com/markszabo/IRremoteESP8266/blob/master/.travis.yml#L47)
+* Checks enforced for: [*.{h,c,cc,cpp,hpp,ino}](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/.github/workflows/Lint.yml)
 * All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
 e.g. `uint16_t` instead of `unsigned int` etc.
 
 #### Python
 * Style guide: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
-* Linter: [ pylint](https://www.pylint.org/) with [pylintrc](https://github.com/markszabo/IRremoteESP8266/blob/master/pylintrc ) config.
-* Automatic code style formatting: [yapf](https://github.com/google/yapf) with a [ .style.yapf](https://github.com/markszabo/IRremoteESP8266/blob/master/.style.yapf) config. e.g. Google and two-space indents.
-* Checks enforced for: [*.py](https://github.com/markszabo/IRremoteESP8266/blob/master/.travis.yml#L48)
+* Linter: [ pylint](https://www.pylint.org/) with [pylintrc](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/pylintrc ) config.
+* Automatic code style formatting: [yapf](https://github.com/google/yapf) with a [ .style.yapf](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/.style.yapf) config. e.g. Google and two-space indents.
+* Checks enforced for: [*.py](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/.github/workflows/Lint.yml)
 
 ### Testing
 * Please write unit tests for your code. They are preferred, not a requirement. However it is good engineering practice to write them.
 * Indicate in your commits/PR if you have/haven't actually tested the code, especially if there are no Unit Tests for it.
-* Run _all_ the existing unit tests before you commit/create a PR. Travis will also do it but it will email everyone saying something broke. It will save you some embarrassment. ;-)
+* Run _all_ the existing unit tests before you commit/create a PR. GitHub Actions will also do it but it will email everyone saying something broke. It will save you some embarrassment. ;-)
 
 ### Code review
 * It is "best practice" to have your code reviewed by someone else prior to submission. Do it, but it's not a hard requirement.
@@ -42,7 +42,7 @@ e.g. `uint16_t` instead of `unsigned int` etc.
 TL;DR: _"What the job of a code reviewer entails is someone to check if the code looks sane, would be similar to how they would implement it, check for any obvious boo-boos, offer advice, and offer constructive criticism. A code review(er) is not responsible for making sure there are no bugs, or anything. They are never to blame if something goes wrong. All responsibility is with the code author basically. Not you. So there is little pressure."_ [Quote ref](https://github.com/crankyoldgit/IRremoteESP8266/issues/115)
 
 ## Unit Tests
-The [Unit Tests](https://en.wikipedia.org/wiki/Unit_testing) which are under the [test/](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/test) & [tools/](https://github.com/markszabo/IRremoteESP8266/tree/master/tools) directories are for a Unix machine, **not** the micro-controller (ESP8266). e.g. For [Travis](https://travis-ci.org/) & the developer's workstation.
+The [Unit Tests](https://en.wikipedia.org/wiki/Unit_testing) which are under the [test/](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/test) & [tools/](https://github.com/crankyoldgit/IRremoteESP8266/tree/master/tools) directories are for a Unix machine, **not** the micro-controller (ESP8266). e.g. For [GitHub Actions](https://github.com/crankyoldgit/IRremoteESP8266/actions) & the developer's workstation.
 
 All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
 e.g. uint16_t etc.
@@ -66,8 +66,8 @@ $ make run_tests
 
 ## Before you create a Pull Request
 ### Pre-commit checklist
-This library uses [Travis](https://travis-ci.org/) to ensure **all** the tests & code style checks pass before allowing a commit/merge to the library. i.e. You might as well run them by hand before you commit your final code. There is no escaping these checks.
-The full battery of checks performed can be found in the library's [.travis.yaml](../../blob/master/.travis.yml) file.
+This library uses [GitHub Actions](https://github.com/features/actions) to ensure **all** the tests & code style checks pass before allowing a commit/merge to the library. i.e. You might as well run them by hand before you commit your final code. There is no escaping these checks.
+The full battery of checks performed can be found in the library's [.github/workflows/*.yml](../../blob/master/workflows/) files.
 However, the _Lazy Developer's guide_ is as follows.
 #### Have you never run any of the library's tests before?
   1. Install the appropriate tools. This only needs to be done once. e.g.
@@ -165,15 +165,15 @@ To reduce useless noise in the commit log, please use [Squash and Merge](https:/
 1. `git diff` and review the changes are what you expect.
 1. `git commit -a` and create an appropriate entry. e.g. "v2.3.2 release"
 1. `git push --set-upstream origin vXX.YY.ZZ`
-1. Wait for the [Travis build](https://travis-ci.org/markszabo/IRremoteESP8266) to complete _successfully_.
+1. Wait for the [GitHub Actions](https://github.com/crankyoldgit/IRremoteESP8266/actions) to complete _successfully_.
 1. Create a _Pull Request_ to the _'master'_ branch:
     - Set appropriate reviewers as needed.
     - Copy in the new section of the `ReleaseNotes.md` as the PR comment.
 1. **Wait** for:
     1. Approval (or not, all the substantial commits should have already been done)
-    1. Travis to pass
+    1. GitHub Actions to pass
     1. **Only** then, merge to master.
-1. Go to the [Releases tab](https://github.com/markszabo/IRremoteESP8266/releases) in github.
+1. Go to the [Releases tab](https://github.com/crankyoldgit/IRremoteESP8266/releases) in github.
     1. Click _"Draft a new release"_.
     1. `Tag Version`: _vXX.YY.ZZ_
     1. `Target`: _Master_
