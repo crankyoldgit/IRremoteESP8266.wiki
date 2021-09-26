@@ -57,6 +57,7 @@ Here are some of the things we expect you to try to solve problems yourself befo
 1. Perform the capture in a dark room, with no fluorescent lights, and no direct sunlight. Often environmental Intra-Red & electronic noise can cause significant interference with the IR signal.
 1. Use a second ESP or Arduino to send a _known good_ signal. e.g. `sendNEC(0x1234, 32);`
 1. Check what the IR receiver is sending to the ESP with an oscilloscope.
+1. Use a capacitor of value 470uf between positive and negative terminal of IR sensor.
 
 ### Problems decoding
 1. Air conditioner protocols tend to be quite large, regularly larger than the default size specified by [`kRawBuf`](../blob/991bed8242fa15ba64ebf6b49705fd3a7f8ca2b2/src/IRrecv.h#L25) in [src/IRrecv.h](../blob/master/src/IRrecv.h). Try upping it to `512` or larger. See also [`bufsize`](../blob/991bed8242fa15ba64ebf6b49705fd3a7f8ca2b2/src/IRrecv.h#L115-L124) in the `IRrecv` class initialisation.
