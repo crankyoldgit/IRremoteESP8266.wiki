@@ -152,7 +152,7 @@ To reduce useless noise in the commit log, please use [Squash and Merge](https:/
        git commit -m "Regenerate Doxygen documentation for new release"
        ```
 1. Change the library version in the code:
-    1. Update `_IRREMOTEESP8266_VERSION_` in `src/IRremoteESP8266.h` to the new version number.
+    1. Update `_IRREMOTEESP8266_VERSION_(MAJOR|MINOR|PATCH)` in `src/IRremoteESP8266.h` to the new version number.
     1. Update `version` in `library.json` & `version=` in `library.properties` accordingly.
     1. All three **must** be the same.
 1. Update the version information in the documentation:
