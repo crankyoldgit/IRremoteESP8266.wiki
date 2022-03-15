@@ -101,8 +101,8 @@ The official wemos store is https://www.aliexpress.com/store/1331105 (via http:/
 
 '''Alternatively''' you can try using another computer and/or the steps listed [https://github.com/crankyoldgit/IRremoteESP8266/issues/477#issuecomment-401277313 here] which helped at least one user fix their problem.
 
-==Does this library work on the ESP32?==
-Yes. Support was added in v2.6.2.
+==Does this library work on the ESP32 & ESP32-C3?==
+Yes. Support was added in [https://github.com/crankyoldgit/IRremoteESP8266/releases/tag/v2.6.2 v2.6.2]. Support for ESP32-C3 was added in [https://github.com/crankyoldgit/IRremoteESP8266/releases/tag/v2.8.2 v2.8.2].
 
 ==Why is the raw data for a button or A/C state always different for each capture?==
 Raw messages are a representation of an analogue message.
