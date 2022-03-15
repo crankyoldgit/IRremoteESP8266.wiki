@@ -73,7 +73,7 @@ Yes.
 
 # Otherwise you can try reducing the default [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.h#L47 kTimeoutMs] value '''''or''''' use a lower <code>timeout</code> parameter when you initialise the [https://github.com/crankyoldgit/IRremoteESP8266/blob/master/src/IRrecv.h#L113-L124 IRrecv] class. That will reduce how long the library will listen before it gives up looking for a message. Less time listening means less chance of picking up random IR signal noise which is what is probably causing the unwanted/unexpected UNKNOWNs in the first place. <br> '''''Note:''' Setting this value too low '''will''' break detection of protocols.'''''
 
-==I'm getting some random odd values (< 50 usecs) in my capture of an IR message. What is up with that?==
+==I'm getting some random odd values (&lt; 50 usecs) in my capture of an IR message. What is up with that?==
 There are a number of possibilities for that. e.g. Random IR noise, electrical interference, poor quality hardware IR receiver module. However, the most likely cause is a mismatch between the [https://en.wikipedia.org/wiki/Frequency_modulation frequency modulation] of the incoming signal and that of the hardware receiver module. e.g. The remote is sending with a modulation of 36kHz or 40kHz and the receiving hardware is designed for 38kHz. This is a hardware issue, not a software issue.
 
 The good news is, it mostly works. You can often get good readings on short messages, but the longer the message the more likely you are going to get one of these errors/mismatches. You can try to hand edit the captures to massage-out bad pulse readings and adjust neighbouring ones. Sometimes that will work.
