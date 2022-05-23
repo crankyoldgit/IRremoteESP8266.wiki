@@ -68,13 +68,15 @@ Once we have a working `decode` routine. You should no longer need to record the
 Most AirCon protocols have two distinct formats which significantly affect the hex code for the protocol.
 That is, if the code is transmitted in Least Significant Bit First (LSB or LSBF), or Most Significant Bit First (MSB or MSBF) bit order. To try work out which order your protocol uses, we use a fairly simple process.
   * Set the remote to what ever modes produce the most about of zeros in the hex code as currently captured. e.g. Clock to "00:00", Auto modes, or Cool modes typically.
-  * Capture & Record the the ENTIRE temperature range starting from the lowest temperature the remote/aircon can do, and step up every smallest temperature increment you can until you reach the highest temp.
+  * Capture & Record the the _**ENTIRE**_ temperature range starting from the lowest temperature the remote/aircon can do, and step up every smallest temperature increment you can until you reach the highest temp.
   * Try to find which part of the hex code changes when you do this. Typically the last byte (the last two hexidecimal numbers) are often the checksum for the message. It is often safe to ignore those for the moment for now.
   * Look to see how the numbers change with each temperature increment. If they are linear with the temperature (e.g. the increase by 1 for each degree etc) then we've probably got the bit ordering of the protocol correct. It's a 50/50 chance. If not, odds are we need to swap the bit ordering in the code.
   * Once we've confirmed we have the bit ordering correct, **only then** should you proceed to trying to work out what bits and bytes control which aspects of the AirCon.
 
 ### Example analysis
 Lets say you capture the temperature range for a fictional simplified A/C by "Cranky Air". You use `IRrecvDumpV2` and collect temperature settings for 16C to 20C.
+
+**Note:** We are only doing 16 to 20 here for brevity, you should do the _**ENTIRE**_ temperature range. 
 
 | Settings Desc. | state[] |
 | --- | --- |
