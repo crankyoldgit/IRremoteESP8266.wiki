@@ -294,7 +294,7 @@ As the interface is a generic one, sometimes items don't exactly match what you 
 
 i.e. It can't and won't do everything it advertises it could possibly do, nor does it support every feature an A/C has.
 
-If however, you think your A/C does support a generic option, and the [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRac.html IRac class] behaves incorrectly, or not at all, please create an capture some data, report the issue, and we can try to work out how to control that setting & add support for it.
+If however, you think your A/C does support a generic option, and the [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRac.html IRac class] behaves incorrectly, or not at all, please create & capture some data, report the issue, and we can try to work out how to control that setting & add support for it.
 
 If you <i>need</i> finer, better, or more complete control of your A/C, you need to use your brand's individual class instead of the generic [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRac.html IRac] interface. e.g. [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRSamsungAc.html Samsung]. These individual classes provide all the support the library currently has for the device in question.
 
