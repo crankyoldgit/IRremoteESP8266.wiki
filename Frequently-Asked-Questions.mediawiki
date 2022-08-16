@@ -304,4 +304,8 @@ If you <i>need</i> finer, better, or more complete control of your A/C, you need
       The [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRrecv.html#a3bb1bcc1c1a3184294dd35c8f6f758b1 <code>IRrecv</code>] & <code>Ticker</code> classes both use the same single hardware timer on the ESP8266. Thus, both can't be enabled at the same time. Sending IR messages is fine however.<br>
       The ESP32 has 4 hardware timers, hence this isn't a problem on that platform.<br>
       See [https://github.com/crankyoldgit/IRremoteESP8266/issues/1533 Issue #1533].</li>
+  <li>[https://github.com/me-no-dev/ESPAsyncWebServer ESPAsyncWebServer]<br>
+      You can't send IR messages correctly from a callback in that library by default. <code>ESPAsyncWebServer</code> [https://github.com/me-no-dev/ESPAsyncWebServer#important-things-to-remember does not allow or work well] with <code>delay()</code> or <code>yield()</code> calls which this library uses.<br>
+      You can modify our library to work with their library by setting [https://github.com/crankyoldgit/IRremoteESP8266/blob/e7058c6aeace706bb8f4f2de2b3ae06a06cd4f03/src/IRremoteESP8266.h#L953-L959 ALLOW_DELAY_CALLS] to <code>false</code> which will remove all <code>delay()</code> calls from our library.<br>
+      <i><b>Note:</b> That is far from optimal. You should instead move all IR send calls out of callback functions. IR messages can take 100's of milliseconds to send. Not allowing the ESPs RTOS to use those <code>delay()</code>s may cause other issues. e.g. WDT resets.</i></li>
 </ul>
