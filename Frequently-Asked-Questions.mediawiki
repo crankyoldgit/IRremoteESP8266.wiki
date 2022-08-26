@@ -298,6 +298,16 @@ If however, you think your A/C does support a generic option, and the [https://c
 
 If you <i>need</i> finer, better, or more complete control of your A/C, you need to use your brand's individual class instead of the generic [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRac.html IRac] interface. e.g. [https://crankyoldgit.github.io/IRremoteESP8266/doxygen/html/classIRSamsungAc.html Samsung]. These individual classes provide all the support the library currently has for the device in question.
 
+==I'm using the Async webserver library and some IR protocols don't seem to send correctly. Why?==
+You should not make an IR <code>irsend.sendBlah()</code> or <code>ac_class.send()</code> call from inside an async <code>callback</code> routine (or an interrupt handler for that matter). By default, our library makes use of <code>delay()</code> calls when sending IR messages. Libraries like [https://github.com/me-no-dev/ESPAsyncWebServer ESPAsyncWebServer] etc [https://github.com/me-no-dev/ESPAsyncWebServer#important-things-to-remember do not allow or work well] with <code>delay()</code> or <code>yield()</code> calls.
+The solutions are to:
+<ul>
+  <li> Move any IR calls out of the callback; <b>(Best)</b> <i>or</i></li>
+  <li> Use an alternative non-Async library.; <i>or</i></li>
+  <li> Set [https://github.com/crankyoldgit/IRremoteESP8266/blob/e7058c6aeace706bb8f4f2de2b3ae06a06cd4f03/src/IRremoteESP8266.h#L953-L959 ALLOW_DELAY_CALLS] to <code>false</code> which will remove all <code>delay()</code> calls from our library.</li>
+</ul>
+If you don't make these changes, some of the longer pauses in an IR message won't be made, thus the message will be malformed. This typically is most often encounter when sending repeats, or some AC protocols that have long gaps in them, and a few other quirky protocols. At worst, your ESP will crash or behave oddly in other functions.
+
 ==What libraries are known to be incompatible with this library?==
 <ul>
   <li>[https://github.com/esp8266/Arduino/tree/master/libraries/Ticker Ticker] [ESP8266]<br>
