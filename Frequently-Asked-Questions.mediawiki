@@ -8,7 +8,10 @@ __TOC__
 You most likely have a baud rate mismatch. All of our [https://github.com/crankyoldgit/IRremoteESP8266/tree/master/examples example code] uses a serial baud rate of 115200 8-N-1. Please set your terminal/serial monitor to that speed and you should be fine.
 
 == I want to change the example code to make it do something different, but I don't know how. Please help me. ==
-Please don't ask us how to program in Arduino/C/C++/HTML/etc. We don't have time for that. There are many (free) resources out there. If you want to program and can't - there are always plenty of tutorials, books, and forums for you to learn from available by just a quick Google search. 
+Please don't ask us how to program in Arduino/C/C++/HTML/etc. We don't have time for that. There are many (free) resources out there. If you want to program and can't - there are always plenty of tutorials, books, and forums for you to learn from available by just a quick Google search.
+
+== Please help me configure HomeAssistant/ESPHome/Tasmota/ESPEasy/etc to work with your library etc. ==
+Unless you're a code maintainer etc. of one of those projects (and we do really think those projects are wonderful, and we work with those teams frequently), <b>No</b>, we don't have the time nor effort to assist you. You should ask those teams & projects any configuration questions directly. We are are not experts in any of those projects, in fact, we don't use most of them, so you really are way way way better off asking them questions, not us. If you still feel the <i>need</i> to ask the questions here, please log them in the [https://github.com/crankyoldgit/IRremoteESP8266/discussions Discussions] area; Please don't report them as an [https://github.com/crankyoldgit/IRremoteESP8266/issues Issue]. 
 
 == The examples won't compile. It gives an error about the <code>max()</code> function.==
 If you get an error message similar to:
