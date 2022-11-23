@@ -19,6 +19,7 @@ All of the code in this library (including examples and tools) tries to comply w
 * Checks enforced for: [*.{h,c,cc,cpp,hpp,ino}](https://github.com/crankyoldgit/IRremoteESP8266/blob/master/.github/workflows/Lint.yml)
 * All internal library code _must_ use [c99 exact-width type definitions](https://en.wikipedia.org/wiki/C_data_types#Fixed-width_integer_types).
 e.g. `uint16_t` instead of `unsigned int` etc.
+   * Avoid using `auto` in the library's core code as this can cause bit-wise issues that won't be detected in the Unit Tests. Use of `auto` in the unit tests is fine.
 
 #### Python
 * Style guide: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)
