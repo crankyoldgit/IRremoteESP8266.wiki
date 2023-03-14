@@ -1,7 +1,12 @@
 Welcome to the IRremoteESP8266 wiki!
 
 
-**Notes:**
+# :warning: Warning :warning:
+You use these circuits at your own risk. They are not perfect or even pretend to be. They are a quick and dirty examples. They are an absolute barebones way to get something up and running as quickly and cheaply as possible. They are **not** reference circuits or designs. You should do your own circuit design research including the manufacturors reference designs. e.g. There are no smoothing or filtering capacitors, and no resistors used in these circuits because they depend on the components used and the implementation.
+If you fry your ESP, IR-LED, or IR Demodulator that's completely your problem. While hundreds of people have used these circuits in testing environments successfully, they may not work for you. You would be foolish to design something long term or a significant hardware solution or project based soley on these.
+
+If someone with an **Electrical Engineering** background wants to design better circuits, please submit them. They are welcome.
+
 
 ## IR Receiving
 If you are using the (Serial) RX pin to connect to the IR receiver module, make sure to add the following line in the `setup()` function.
