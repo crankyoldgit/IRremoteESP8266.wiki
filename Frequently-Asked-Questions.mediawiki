@@ -322,3 +322,16 @@ If you don't make these changes, some of the longer pauses in an IR message won'
       You can modify our library to work with their library by setting [https://github.com/crankyoldgit/IRremoteESP8266/blob/e7058c6aeace706bb8f4f2de2b3ae06a06cd4f03/src/IRremoteESP8266.h#L953-L959 ALLOW_DELAY_CALLS] to <code>false</code> which will remove all <code>delay()</code> calls from our library.<br>
       <i><b>Note:</b> That is far from optimal. You should instead move all IR send calls out of callback functions. IR messages can take 100's of milliseconds to send. Not allowing the ESPs RTOS to use those <code>delay()</code>s may cause other issues. e.g. WDT resets.</i></li>
 </ul>
+
+==I am getting the occasional corrupted IR message captures when using GPIO 36 or 39 when using WiFi on an ESP32?==
+This is a [https://github.com/espressif/esp-idf/commit/d890a516a1097f0a07788e203fdb1a82bb83520e known hardware issue]. The workaround is to add this to you code:
+```c++
+#include "driver/adc.h"
+
+void setup()
+{
+    adc_power_acquire();
+}
+```
+
+See [https://github.com/crankyoldgit/IRremoteESP8266/issues/1995#issuecomment-1559515839 Issue #1995] for more context and details.
