@@ -17,6 +17,8 @@ Here are a few links to projects based on or using the IRremoteESP8266 library. 
   * A project that aims to control any air conditioner using Android/iOS application or voice assistant like Google Home / Alexa.
 * [Smart Thermostat](https://github.com/sblantipodi/smart_thermostat)
   * Smart thermostat for furnace and air conditioner management, home alarm system, light management and ambient statistics (Temperature, Humidity, Pressure, Indoor Air Quality)
+* [ThermTerm](https://github.com/daniloc/ThermTerm)
+  * ThermTerm is an open source heat pump controller and home automation terminal, built on ESP32
 
 ## Commericial/DIY
 * [Sonoff Tasmota](https://github.com/arendst/Sonoff-Tasmota)
